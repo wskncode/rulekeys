@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RuleKeys — Big Mac shortcuts from one easy key</title>
+<meta name="description" content="Turn one spare key on your Mac into effortless shortcuts that never clash with your apps. Simplify 4-finger stretches, with separate rules for your MacBook and desk keyboard.">
+<meta property="og:title" content="RuleKeys — Big Mac shortcuts from one easy key">
+<meta property="og:description" content="Replace awkward multi-key stretches with one comfortable key—no app shortcut clashes, and separate rules per keyboard. 1 rule free forever.">
+<meta property="og:image" content="https://wskncode.github.io/rulekeys/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://wskncode.github.io/rulekeys/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://wskncode.github.io/rulekeys/assets/og-image.png">
+<link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+<!-- RuleKeys waitlist landing page (wskncode.github.io/rulekeys/) -->
+<style>
+:root{--bg:#FBFBFD;--surface:#fff;--soft:#F5F5F7;--ink:#1D1D1F;--muted:#515154;--dim:#6E6E73;--accent:#0071E3;--accent-h:#0077ED;--accent-soft:rgba(0,113,227,.09);--line:rgba(0,0,0,.09);--green:#1D7F4E;--green-soft:rgba(29,127,78,.10);--dark:#1D1D1F;
+--font:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue",Arial,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,monospace;--r:22px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--font);background:var(--bg);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:8px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:#fff;padding:8px 14px;border-radius:8px;z-index:99}.skip:focus{left:8px}
+.wrap{width:min(1060px,100% - 40px);margin-inline:auto}
+nav{position:sticky;top:0;z-index:20;background:rgba(251,251,253,.84);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:56px;gap:16px}
+.brand{font-weight:700;color:var(--ink);letter-spacing:-.01em;display:flex;align-items:center;gap:10px}.brand:hover{text-decoration:none}
+.logo-img{width:28px;height:28px;border-radius:7px;display:block;flex-shrink:0}
+.send-mac{margin-top:10px;display:inline-flex;align-items:center;gap:6px;background:none;border:0;color:var(--accent);font:inherit;font-size:13px;font-weight:600;cursor:pointer;padding:4px 8px;border-radius:8px}
+.send-mac:hover{background:var(--accent-soft)}
+.links{display:flex;gap:22px;font-size:14px}.links a{color:var(--muted)}.links a:hover{color:var(--ink);text-decoration:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 26px;border-radius:999px;font-weight:600;font-size:17px;border:1px solid transparent;cursor:pointer;font-family:inherit;transition:background .2s,transform .2s}
+.btn-p{background:var(--accent);color:#fff}.btn-p:hover{background:var(--accent-h);text-decoration:none}
+.btn-s{background:transparent;color:var(--accent);border-color:var(--accent)}.btn-s:hover{background:var(--accent-soft);text-decoration:none}
+.btn-sm{padding:7px 16px;font-size:14px}
+.hero{padding:68px 0 48px;text-align:center}
+.kicker{display:inline-flex;flex-wrap:wrap;justify-content:center;gap:6px 12px;font-size:13px;color:var(--dim);margin-bottom:16px;background:var(--surface);border:1px solid var(--line);padding:6px 15px;border-radius:999px}.kicker b{color:var(--ink)}
+h1{font-size:clamp(38px,6.5vw,68px);line-height:1.05;letter-spacing:-.035em;font-weight:700;max-width:16ch;margin:0 auto 20px}
+.lead{font-size:clamp(18px,2.1vw,22px);color:var(--muted);max-width:680px;margin:0 auto 30px;letter-spacing:-.01em}
+.ctas{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.fine{font-size:13px;color:var(--dim);margin-top:13px}
+/* interactive sandbox */
+.demo{margin:44px auto 0;background:var(--surface);border:1px solid var(--line);border-radius:28px;padding:24px;box-shadow:0 24px 60px -30px rgba(0,0,0,.20);max-width:920px;text-align:left}
+.demo-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.seg{display:inline-flex;background:var(--soft);border-radius:999px;padding:4px;gap:2px;flex-wrap:wrap}
+.seg button{border:0;background:transparent;font:inherit;font-size:13px;font-weight:600;color:var(--muted);padding:8px 15px;border-radius:999px;cursor:pointer}
+.seg button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.14)}
+.trig-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.trig-label{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--dim);margin-right:4px}
+.trig-btn{border:1px solid var(--line);background:var(--soft);color:var(--ink);font:inherit;font-size:13px;font-weight:600;padding:6px 13px;border-radius:999px;cursor:pointer}
+.trig-btn[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.trig-more{font-size:12px;color:var(--dim);margin-left:auto}
+.stage{display:grid;grid-template-columns:1.1fr 1fr;gap:20px;margin-top:16px}
+.board,.side{min-width:0}
+.board{background:linear-gradient(#e9e9ee,#dddde3);border-radius:18px;padding:14px;display:grid;gap:6px;overflow-x:auto}
+.row{display:flex;gap:6px}
+.k{flex:1;min-width:0;height:42px;border-radius:9px;background:#fff;border:1px solid #d2d2d7;box-shadow:0 2px 0 #b8b8c0;font-size:11px;color:var(--dim);display:flex;align-items:flex-end;padding:0 5px 5px;font-weight:600;white-space:nowrap;overflow:hidden}
+.k.w15{flex:1.5}.k.w2{flex:2}
+.k.trig{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);box-shadow:0 2px 0 rgba(0,113,227,.45)}
+.k.down{transform:translateY(2px);box-shadow:0 0 0 #b8b8c0}
+.k.trig.down{background:var(--accent);color:#fff}
+.k.mod.on{background:var(--ink);color:#fff;border-color:var(--ink);box-shadow:0 2px 0 #000}
+.k.esc.on,.k.tap-hit.on{background:var(--green);color:#fff;border-color:var(--green)}
+.side{display:flex;flex-direction:column;gap:12px}
+.rule{background:var(--soft);border-radius:14px;padding:14px 16px;font-size:14px}
+.rule h3{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--dim);margin-bottom:6px;display:flex;justify-content:space-between;gap:8px}
+.rule p{display:flex;justify-content:space-between;gap:10px;padding:3px 0}.rule b{font-weight:600;text-align:right}
+.act{display:flex;gap:10px}
+.act button{flex:1;border:1px solid var(--line);background:#fff;font:inherit;font-weight:600;font-size:14px;padding:13px 10px;border-radius:14px;cursor:pointer;user-select:none}
+.act button:hover{border-color:var(--accent);color:var(--accent)}
+.out{min-height:70px;border-radius:14px;background:var(--dark);color:#fff;padding:13px 16px;font-size:14px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;line-height:1.45}
+.chip{font-family:var(--mono);font-size:13px;background:rgba(255,255,255,.16);padding:3px 8px;border-radius:7px}
+.payoff-note{font-size:13px;color:#b8d7ff;width:100%}
+section{padding:88px 0}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);text-align:center;margin-bottom:10px}
+h2{font-size:clamp(30px,4.5vw,48px);line-height:1.08;letter-spacing:-.03em;text-align:center;max-width:20ch;margin:0 auto 14px}
+.sub{text-align:center;color:var(--muted);font-size:18px;max-width:680px;margin:0 auto 40px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:28px 24px}
+.card .big{font-size:28px;letter-spacing:-.02em;font-weight:700;margin-bottom:12px;font-family:var(--font)}
+.card h3{font-size:20px;letter-spacing:-.01em;margin-bottom:8px}
+.card p{color:var(--muted);font-size:15px}
+.soft{background:var(--soft)}
+/* workflows */
+.filter-row{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.fbtn{border:1px solid var(--line);background:var(--surface);color:var(--muted);font:inherit;font-size:13px;font-weight:600;padding:8px 15px;border-radius:999px;cursor:pointer}
+.fbtn[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.rec{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.rec .card{padding:24px;display:flex;flex-direction:column;gap:9px}
+.rec .card.hide{display:none}
+.rec .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.rec .pill{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:3px 9px;border-radius:999px;background:var(--accent-soft);color:var(--accent)}
+.rec .pill.pro{background:var(--green-soft);color:var(--green)}
+.rec h3{font-size:18px;margin-bottom:0}
+.rec .eq{font-size:13px;font-weight:600;color:var(--accent);background:var(--soft);padding:8px 11px;border-radius:10px;line-height:1.4}
+.rec .card p:last-child{font-size:15px}
+.rec .card.wide{grid-column:1 / -1;background:var(--dark);color:#fff;border-color:transparent;display:grid;grid-template-columns:1.2fr 1.8fr;gap:14px 28px;align-items:center}
+.rec .card.wide.hide{display:none}
+.rec .card.wide .top{grid-column:1 / -1}
+.rec .card.wide .pill{background:rgba(255,255,255,.16);color:#fff}
+.rec .card.wide h3{color:#fff;font-size:21px}
+.rec .card.wide .eq{background:rgba(255,255,255,.12);color:#8ec5ff}
+.rec .card.wide p{color:#d2d2d7}
+/* before-after-impact */
+.bai{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.bai .card .lab{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px;color:var(--dim)}
+.bai .card.after .lab{color:var(--accent)}.bai .card.imp .lab{color:var(--green)}
+.bai .example{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:13px;color:var(--dim)}
+/* compare table */
+.tbl{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--r)}
+table{border-collapse:collapse;width:100%;min-width:660px;font-size:15px}
+th,td{padding:15px 16px;text-align:center;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left;font-weight:500}
+thead th{font-size:13px;color:var(--dim);font-weight:600;vertical-align:bottom}
+th.us,td.us{background:var(--accent-soft);color:var(--ink);font-weight:700}
+.y{color:var(--green);font-weight:700}.n{color:#a1a1a6}
+tr:last-child td{border-bottom:0}
+.foot{font-size:13px;color:var(--dim);margin-top:14px;text-align:center}
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:28px 24px}
+.step:before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--ink);color:#fff;font-weight:700;margin-bottom:14px}
+.step h3{font-size:19px;margin-bottom:6px}.step p{color:var(--muted);font-size:15px}
+/* pricing */
+.offer-banner{max-width:880px;margin:0 auto 22px;background:var(--dark);color:#fff;border-radius:22px;padding:18px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.offer-banner strong{font-size:16px;display:block;margin-bottom:2px}
+.offer-banner span{font-size:14px;color:#c7c7cc}
+.offer-badge{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:var(--accent);color:#fff;padding:6px 12px;border-radius:999px;white-space:nowrap}
+.tiers{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;max-width:880px;margin:0 auto}
+.price{background:var(--surface);border:1px solid var(--line);border-radius:28px;padding:34px 30px;display:flex;flex-direction:column}
+.price.pro{border-color:var(--accent);box-shadow:0 20px 50px -28px rgba(0,113,227,.35)}
+.tier-tag{display:inline-block;align-self:flex-start;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:4px 10px;border-radius:999px;background:var(--soft);color:var(--muted);margin-bottom:14px}
+.price.pro .tier-tag{background:var(--accent-soft);color:var(--accent)}
+.price .amt{font-size:52px;font-weight:700;letter-spacing:-.04em;line-height:1;display:flex;align-items:baseline;gap:10px}
+.price .strike{font-size:24px;color:var(--dim);text-decoration:line-through;font-weight:500}
+.price .term{color:var(--dim);margin-top:6px;font-size:15px}
+.price .val-note{margin-top:14px;padding:11px 13px;border-radius:12px;background:var(--soft);font-size:13px;color:var(--ink);font-weight:500}
+.price ul{list-style:none;text-align:left;margin:20px 0 26px;display:grid;gap:10px;color:var(--muted);flex:1;font-size:15px}
+.price li:before{content:"✓ ";color:var(--green);font-weight:700}
+.guarantee{max-width:880px;margin:20px auto 0;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px 22px;display:flex;align-items:center;justify-content:center;gap:12px;text-align:center;font-size:14px;color:var(--muted)}
+details{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:0 22px;margin-bottom:12px}
+summary{cursor:pointer;padding:20px 0;font-weight:600;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}summary:after{content:"+";color:var(--dim);font-size:22px;line-height:1}
+details[open] summary:after{content:"–"}
+details p{color:var(--muted);padding-bottom:20px}
+.final{background:var(--dark);color:#fff;text-align:center;border-radius:32px;padding:72px 24px}
+.final h2{color:#fff;max-width:17ch}.final p{color:#c7c7cc;margin:0 auto 28px;max-width:540px;font-size:18px}
+footer{padding:44px 0 60px;border-top:1px solid var(--line);font-size:13px;color:var(--dim)}
+.foot-inner{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;flex-wrap:wrap;text-align:left}
+.foot-links{list-style:none;display:flex;flex-wrap:wrap;gap:12px 20px}
+.foot-links a{color:var(--muted);font-weight:500}.foot-links a:hover{color:var(--ink)}
+.mobile-sticky-bar{display:none}
+@media(max-width:820px){.links{display:none}.stage,.tiers,.rec,.rec .card.wide{grid-template-columns:1fr}.cards,.bai,.steps{grid-template-columns:1fr}section{padding:64px 0}.hero{padding-top:40px}.demo{padding:14px;border-radius:22px}.board{padding:10px;gap:4px}.row{gap:4px}.k{height:34px;font-size:9px;padding:0 3px 4px;border-radius:7px}.trig-more{margin-left:0;width:100%}footer{padding-bottom:96px}.mobile-sticky-bar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;gap:10px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(251,251,253,.92);backdrop-filter:saturate(180%) blur(18px);-webkit-backdrop-filter:saturate(180%) blur(18px);border-top:1px solid var(--line)}.mobile-sticky-bar .btn{flex:1;padding:10px 12px;font-size:14px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<nav aria-label="Primary"><div class="wrap">
+  <a class="brand" href="#top"><img src="assets/icon.svg" alt="" class="logo-img">RuleKeys</a>
+  <div class="links"><a href="#why">How it helps</a><a href="#recipes">Possibilities</a><a href="#compare">Compare</a><a href="#setup">Setup</a><a href="#pricing">Offer</a><a href="#faq">FAQ</a></div>
+  <a class="btn btn-p btn-sm" href="mailto:wskncode@gmail.com?subject=RuleKeys%20Founding%20Waitlist">Join waitlist</a>
+</div></nav>
+
+<main id="main">
+<header class="hero" id="top"><div class="wrap">
+  <p class="kicker"><b>1 rule free forever</b><span>·</span><span>14-day Pro trial</span><span>·</span><span>$3.99 founding price ($9.99 reg.)</span><span>·</span><span>macOS 14+</span></p>
+  <h1>Big Mac shortcuts from one easy key.</h1>
+  <p class="lead">Replace awkward four-finger stretches with a single key you already rest your hand near—so your favorite shortcuts feel effortless and never collide with Safari, Mail, or any app. Your MacBook and desk keyboard each get their own rules.</p>
+  <div class="ctas"><a class="btn btn-p" href="mailto:wskncode@gmail.com?subject=RuleKeys%20Founding%20Waitlist%20(%243.99%20Launch)">Reserve $3.99 founding access</a><a class="btn btn-s" href="#recipes">See what one key unlocks</a></div>
+  <p class="fine">Waitlist open ahead of release. Zero card needed—and 1 custom rule stays free forever.</p>
+  <button type="button" class="send-mac" id="send-to-mac-btn"><span id="send-to-mac-label">Browsing on iPhone? Send link to your Mac</span></button>
+
+  <div class="demo" aria-label="Interactive per-keyboard preview">
+    <div class="demo-top">
+      <div class="seg" role="group" aria-label="Choose a keyboard">
+        <button type="button" data-kb="mac" aria-pressed="true">MacBook keyboard</button>
+        <button type="button" data-kb="ext" aria-pressed="false">Desk keyboard</button>
+      </div>
+      <span class="tag">Try switching keyboards and picking any key below.</span>
+    </div>
+    <div class="trig-bar" role="group" aria-label="Pick a trigger key">
+      <span class="trig-label">Pick any key:</span>
+      <button type="button" class="trig-btn" data-trig="caps" aria-pressed="true">Caps Lock</button>
+      <button type="button" class="trig-btn" data-trig="rcmd" aria-pressed="false">Right Command</button>
+      <button type="button" class="trig-btn" data-trig="ropt" aria-pressed="false">Right Option</button>
+      <button type="button" class="trig-btn" data-trig="globe" aria-pressed="false">Fn / Globe</button>
+      <span class="trig-more">+ any key in the app (Tab, Space, Return, F-keys…)</span>
+    </div>
+    <div class="stage">
+      <div class="board" aria-hidden="true" id="board">
+        <div class="row"><div class="k esc tap-hit" data-k="esc">esc</div><div class="k">1</div><div class="k">2</div><div class="k">3</div><div class="k">4</div><div class="k">5</div></div>
+        <div class="row"><div class="k w15">tab</div><div class="k">Q</div><div class="k">W</div><div class="k">E</div><div class="k">R</div><div class="k">T</div></div>
+        <div class="row"><div class="k w15 trig" data-k="caps">caps lock</div><div class="k">A</div><div class="k">S</div><div class="k">D</div><div class="k">F</div><div class="k w15 tap-hit" data-k="return">return</div></div>
+        <div class="row"><div class="k mod" data-k="shift">⇧ shift</div><div class="k">Z</div><div class="k">X</div><div class="k">C</div><div class="k">V</div><div class="k">B</div></div>
+        <div class="row"><div class="k" data-k="globe">fn 🌐</div><div class="k mod" data-k="control">⌃ ctrl</div><div class="k mod" data-k="option">⌥ opt</div><div class="k mod" data-k="command">⌘ cmd</div><div class="k w2 tap-hit" data-k="space">space</div><div class="k" data-k="rcmd">R⌘</div><div class="k" data-k="ropt">R⌥</div></div>
+      </div>
+      <div class="side">
+        <div class="rule" id="rule"></div>
+        <div class="act">
+          <button type="button" id="hold">Hold key</button>
+          <button type="button" id="tap">Tap key</button>
+        </div>
+        <div class="out" id="out" role="status" aria-live="polite">Click Hold or Tap to see how one key replaces a whole finger stretch.</div>
+      </div>
+    </div>
+  </div>
+</div></header>
+
+<section class="soft" id="why"><div class="wrap">
+  <p class="eyebrow">Why RuleKeys works</p>
+  <h2>A private shortcut lane that never breaks your apps.</h2>
+  <p class="sub">Normal shortcuts use Command + a letter—so every app fights over ⌘N, ⌘S, and ⌘F. RuleKeys turns one spare key into a clean lane all its own.</p>
+  <div class="cards">
+    <div class="card"><div class="big">4 keys → 1</div><h3>Simplify hard shortcuts</h3><p>Mac features like window tiling ask you to hold three or four keys at once. Hold one key in RuleKeys instead, then tap an arrow or letter.</p></div>
+    <div class="card"><div class="big">0 clashes</div><h3>Never collide with apps</h3><p>Combine all your modifier keys behind one easy press—creating dozens of fresh shortcuts that Safari, Notes, Mail, or VS Code never touch.</p></div>
+    <div class="card"><div class="big">Tap + Hold</div><h3>Two uses on one key</h3><p>Hold the key for shortcuts, or tap it once to send Escape, Return, or Space. You gain a superpower without losing a key.</p></div>
+  </div>
+</div></section>
+
+<section id="before-after"><div class="wrap">
+  <p class="eyebrow">Before and after</p>
+  <h2>Shortcuts you actually use, every single hour.</h2>
+  <p class="sub">See what changes the moment one spare key handles the hard work for your fingers.</p>
+  <div class="bai">
+    <div class="card">
+      <p class="lab">Before</p>
+      <h3>Awkward stretches &amp; broken shortcuts</h3>
+      <p>Your favorite Mac shortcuts take three or four fingers at once—so you stop using them and reach for the mouse instead. Try picking an easier shortcut, and it collides with something your app already uses.</p>
+      <p class="example">Example: Holding Fn + Control + Arrow just to move one window—or giving up when your desk keyboard doesn't even have an Fn key.</p>
+    </div>
+    <div class="card after">
+      <p class="lab">After</p>
+      <h3>One comfortable key does the stretch</h3>
+      <p>RuleKeys presses the multi-key combination for you whenever you hold Caps Lock, Right Command, Right Option, or any key you pick. A quick tap still works like a normal key.</p>
+      <p class="example">Example: Hold Right Option + Arrow to snap a window. Hold Caps Lock + N to open Quick Note—while Command + N stays untouched.</p>
+    </div>
+    <div class="card imp">
+      <p class="lab">Impact</p>
+      <h3>Faster flow on every keyboard</h3>
+      <p>You move windows, open apps, and trigger daily actions without thinking about your fingers—and your MacBook and desk keyboard automatically feel right when you switch between them.</p>
+      <p class="example">Example: Smooth shortcuts on your desk keyboard at work, comfortable defaults on your laptop on the couch—zero manual switching.</p>
+    </div>
+  </div>
+  <p class="foot">Per-keyboard switching after sleep/wake, reconnects, and <code>Fn + Ctrl</code> shortcuts are being confirmed on real Mac hardware before launch.</p>
+</div></section>
+
+<section class="soft" id="recipes"><div class="wrap">
+  <p class="eyebrow">Unlimited possibilities</p>
+  <h2>One key. Endless ways to move faster on Mac.</h2>
+  <p class="sub">Pick any key on your keyboard—never limited to Caps Lock—and turn it into a shortcut for whatever you do most.</p>
+  <div class="filter-row" role="group" aria-label="Filter everyday workflows">
+    <button type="button" class="fbtn" data-cat="all" aria-pressed="true">All examples (7)</button>
+    <button type="button" class="fbtn" data-cat="tiling" aria-pressed="false">Move Windows</button>
+    <button type="button" class="fbtn" data-cat="launchers" aria-pressed="false">Open Apps &amp; Shortcuts</button>
+    <button type="button" class="fbtn" data-cat="coding" aria-pressed="false">Writing &amp; Focus</button>
+    <button type="button" class="fbtn" data-cat="multi" aria-pressed="false">MacBook + Desk</button>
+  </div>
+  <div class="rec" id="recGrid">
+    <div class="card" data-cat="tiling">
+      <div class="top"><h3>Snap Windows With One Hand</h3><span class="pill">macOS Sequoia+</span></div>
+      <p class="eq">Hold Right Option → acts as Fn + Control</p>
+      <p>Instead of stretching across the keyboard, hold one thumb key + F (Fill), C (Center), or Arrows to tile windows—even on desk keyboards with no Fn key.</p>
+    </div>
+    <div class="card" data-cat="launchers">
+      <div class="top"><h3>Dedicated App &amp; Launcher Key</h3><span class="pill">Launchers</span></div>
+      <p class="eq">Hold Right Command → unique 3-key layer · Tap → Return</p>
+      <p>Give Raycast or your favorite launcher its own clean shortcuts (Right Command + Space, Arrows, or Letters) without clashing with normal Command shortcuts.</p>
+    </div>
+    <div class="card" data-cat="launchers">
+      <div class="top"><h3>Run Apple Shortcuts Anywhere</h3><span class="pill">Shortcuts</span></div>
+      <p class="eq">Hold Caps Lock → unique 4-key layer · Tap → Escape</p>
+      <p>Bind any Apple Shortcut—Quick Note, Meeting Prep, Translate—to Caps Lock + a letter. Zero app conflicts because no app uses all four modifiers at once.</p>
+    </div>
+    <div class="card" data-cat="coding">
+      <div class="top"><h3>Instant Escape for Writing &amp; Code</h3><span class="pill">Editors</span></div>
+      <p class="eq">Tap Caps Lock → Escape · Hold → Control or Shortcut Layer</p>
+      <p>Keep your hands on the home row in editors, terminals, or popups—no more reaching up to the top-left corner for Escape.</p>
+    </div>
+    <div class="card" data-cat="tiling">
+      <div class="top"><h3>Simplify Window-Manager Hotkeys</h3><span class="pill">Displays</span></div>
+      <p class="eq">Hold Fn/Globe or Right Option → 3-key shortcut layer</p>
+      <p>Already use Magnet, Rectangle, or AeroSpace? Turn their multi-key window and screen shortcuts into an easy one-key + arrow motion.</p>
+    </div>
+    <div class="card" data-cat="coding">
+      <div class="top"><h3>One-Thumb Focus, Music &amp; Screenshots</h3><span class="pill">Daily flow</span></div>
+      <p class="eq">Hold Right Command → shortcut layer + D, S, or P</p>
+      <p>Toggle Do Not Disturb, take a screenshot with CleanShot or macOS, or pause music without hunting along the top row.</p>
+    </div>
+    <div class="card wide" data-cat="multi">
+      <div class="top"><h3>Different Rules for MacBook &amp; Desk Keyboards</h3><span class="pill pro">Pro · Per-Keyboard</span></div>
+      <p class="eq">This MacBook · External Keyboards · One Specific Board</p>
+      <p>Keep your laptop simple on the couch—and automatically unlock your full window-snapping and app shortcuts the instant you type on your mechanical desk keyboard.</p>
+    </div>
+  </div>
+  <p class="foot"><code>Fn + Control</code> output, multi-key tap shortcuts (like tapping one key for <code>⌘ + Space</code>), and separate rules on the same key across boards are being finalized and hardware-tested for the upcoming release.</p>
+</div></section>
+
+<section id="compare"><div class="wrap">
+  <p class="eyebrow">Compare</p>
+  <h2>Power without the headache.</h2>
+  <p class="sub">Simple enough to set up in two minutes, without complicated setup files or extra system drivers.</p>
+  <div class="tbl"><table>
+    <thead><tr><th scope="col">What you can do</th><th scope="col">macOS Keyboard Settings</th><th scope="col">Free Caps-Lock apps</th><th scope="col">Advanced setup-file tools</th><th scope="col" class="us">RuleKeys</th></tr></thead>
+    <tbody>
+      <tr><td>Pick any key (not limited to Caps Lock)</td><td class="n">—</td><td class="n">—</td><td class="y">✓</td><td class="us y">✓</td></tr>
+      <tr><td>Tap for one key, hold for a multi-key shortcut</td><td class="n">—</td><td class="y">✓</td><td class="y">✓</td><td class="us y">✓</td></tr>
+      <tr><td>Different shortcut rules per keyboard in a visual app</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="us y">✓ (Pro)</td></tr>
+      <tr><td>No setup files to code or extra drivers to manage</td><td class="y">✓</td><td class="y">✓</td><td class="n">—</td><td class="us y">✓</td></tr>
+      <tr><td>Live view showing which keyboard and key fired</td><td class="n">—</td><td class="n">—</td><td class="y">✓</td><td class="us y">✓</td></tr>
+    </tbody></table></div>
+  <p class="foot">Based on each category's public pages, read 1 December 2026. “—” means not listed there. Advanced tools support per-device rules via manual setup files.</p>
+</div></section>
+
+<section class="soft" id="setup"><div class="wrap">
+  <p class="eyebrow">Setup</p>
+  <h2>Ready in two minutes.</h2>
+  <p class="sub">Three visual steps. No manuals required.</p>
+  <div class="steps">
+    <div class="step"><h3>1. Pick your keyboard</h3><p>Use one rule across all keyboards for free—or pick your MacBook, external boards, or one specific keyboard on Pro.</p></div>
+    <div class="step"><h3>2. Pick any key &amp; shortcut</h3><p>Choose a ready-made workflow—or press any key to make it hold a combination of modifiers and tap a normal key.</p></div>
+    <div class="step"><h3>3. Test it live</h3><p>Press your key in the Live Inspector to see it work immediately. Close the window; RuleKeys runs quietly from your menu bar.</p></div>
+  </div>
+  <p class="foot">RuleKeys uses Accessibility access in System Settings to read and remap keys. Optional anonymous usage stats can be turned off in Settings.</p>
+</div></section>
+
+<section id="pricing"><div class="wrap">
+  <p class="eyebrow">Founding waitlist offer</p>
+  <h2>Start free forever. Unlock every keyboard for $3.99.</h2>
+  <p class="sub">Keep 1 custom rule free forever—or try unlimited rules across every keyboard free for 14 days, then own it for life at the $3.99 founding price.</p>
+
+  <div class="offer-banner">
+    <div>
+      <strong>Waitlist Founding Offer — Save 60% for life ($3.99 vs. $9.99 regular)</strong>
+      <span>Waitlist members get the $3.99 launch code first, a full 14-day Pro trial before paying, and 14-day refund protection.</span>
+    </div>
+    <span class="offer-badge">One-time · No subscription</span>
+  </div>
+
+  <div class="tiers">
+    <div class="price">
+      <span class="tier-tag">Free forever</span>
+      <p class="amt">$0</p>
+      <p class="term">1 active rule · no card · never expires</p>
+      <div class="val-note">Useful from day one—pick any key on your Mac, not just Caps Lock.</div>
+      <ul>
+        <li>1 active hold-and-tap rule forever (any key you choose)</li>
+        <li>Works across all connected keyboards</li>
+        <li>Ready-made workflow ideas + Live Inspector</li>
+        <li>Menu bar control &amp; open at login</li>
+      </ul>
+      <a class="btn btn-s" href="mailto:wskncode@gmail.com?subject=RuleKeys%20Founding%20Waitlist%20(Free)">Join free waitlist</a>
+      <p class="fine">Zero subscription. Upgrade only if you want more rules or per-board targeting.</p>
+    </div>
+    <div class="price pro">
+      <span class="tier-tag">Founding Launch Pro · 60% off</span>
+      <p class="amt">$3.99 <span class="strike">$9.99</span></p>
+      <p class="term">Pay once, keep forever · starts with 14-day free trial</p>
+      <div class="val-note">Turns awkward multi-key shortcuts into effortless one-finger habits—pay once, use every day.</div>
+      <ul>
+        <li>Unlimited rules across any keys on your Mac</li>
+        <li>Separate rules per keyboard (MacBook vs. external or exact board)</li>
+        <li>All workflow packs + every v1.x update included</li>
+        <li>14-day full Pro trial upfront + 14-day refund guarantee</li>
+      </ul>
+      <a class="btn btn-p" href="mailto:wskncode@gmail.com?subject=RuleKeys%20Founding%20Waitlist%20(%243.99%20Launch)">Reserve $3.99 founding price</a>
+      <p class="fine">14-day refund policy: email wskncode@gmail.com within 14 days for a refund review.</p>
+    </div>
+  </div>
+
+  <div class="guarantee">
+    <span><strong>Double peace of mind:</strong> Try every Pro feature free for 14 days with no card required—and every purchase is covered by our 14-day refund policy.</span>
+  </div>
+</div></section>
+
+<section class="soft" id="faq"><div class="wrap" style="max-width:760px">
+  <p class="eyebrow">Questions</p>
+  <h2>Clear, honest answers.</h2>
+  <p class="sub">Everything you should know before you try RuleKeys.</p>
+  <details><summary>How does RuleKeys avoid clashing with my app shortcuts?</summary><p>Most Mac apps use one modifier like Command + a letter (⌘N, ⌘S, ⌘F). RuleKeys lets one easy key press three or four modifiers together—creating fresh shortcuts that your existing apps never reserve.</p></details>
+  <details><summary>Is it only for Caps Lock?</summary><p>No. You can record any key—Caps Lock, Right Command, Right Option, Control, Shift, Fn/Globe, Tab, Space, Return, or function keys—and give it both a Hold shortcut layer and a Tap key.</p></details>
+  <details><summary>Why choose RuleKeys over free advanced keyboard tools?</summary><p>Power-user tools require writing setup files by hand and installing extra system drivers. RuleKeys gives you any-key shortcuts and per-keyboard rules in two minutes inside a clean Mac window.</p></details>
+  <details><summary>Can't macOS Keyboard Settings already change keys per keyboard?</summary><p>macOS lets you swap single modifier keys per keyboard (like Command and Option), but it cannot turn a key into a tap-for-Escape / hold-for-multi-key shortcut per keyboard. That is what RuleKeys adds.</p></details>
+  <details><summary>Why does it ask for Accessibility access, and does it work in password fields?</summary><p>macOS requires Accessibility permission in System Settings → Privacy &amp; Security → Accessibility so an app can read and remap keys. For your privacy, macOS pauses remapping inside password fields and before you sign in to your Mac.</p></details>
+  <details><summary>What happens when the 14-day Pro trial ends?</summary><p>Your first custom rule stays free forever on all connected keyboards. If you decide not to upgrade, only extra rules and per-keyboard targeting pause until you activate a Pro license.</p></details>
+  <details><summary>Do I pay again for updates?</summary><p>No. Your one-time Pro license includes future v1.x updates.</p></details>
+  <details><summary>Does RuleKeys collect any data?</summary><p>RuleKeys includes optional, anonymous feature counts so we know what to improve—never your IP address, name, email, license key, or anything you type. You can turn it off anytime in Settings.</p></details>
+  <details><summary>Which Macs are supported, and how do I open it on first launch?</summary><p>macOS 14 or later. The initial release is not Apple-notarized yet, so macOS may ask you to confirm first launch in <strong>System Settings → Privacy &amp; Security → Open Anyway</strong> (<a href="https://support.apple.com/en-us/102445" target="_blank" rel="noopener">Apple guide</a>). This page will update as soon as that changes.</p></details>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="final">
+    <h2>Fewer finger stretches. Zero app clashes.</h2>
+    <p>Start with 1 rule free forever, or reserve the $3.99 founding price ($9.99 regular) with a 14-day Pro trial.</p>
+    <a class="btn btn-p" href="mailto:wskncode@gmail.com?subject=RuleKeys%20Founding%20Waitlist%20(%243.99%20Launch)">Reserve $3.99 founding access</a>
+  </div>
+</div></section>
+</main>
+<aside class="mobile-sticky-bar" aria-label="Quick Actions">
+  <a class="btn btn-s" href="mailto:wskncode@gmail.com?subject=RuleKeys%20Founding%20Waitlist%20(Free)">Free Waitlist</a>
+  <a class="btn btn-p" href="mailto:wskncode@gmail.com?subject=RuleKeys%20Founding%20Waitlist%20(%243.99%20Launch)">Reserve $3.99</a>
+</aside>
+<footer><div class="wrap foot-inner">
+  <div>
+    <p>© 2026 wskncode. All rights reserved. Built for macOS.</p>
+    <p style="margin-top:4px">Apple, Mac, macOS, and MacBook are trademarks of Apple Inc., registered in the U.S. and other countries.</p>
+  </div>
+  <ul class="foot-links">
+    <li><a href="mailto:wskncode@gmail.com">Support &amp; Feedback</a></li>
+    <li><a href="https://www.threads.com/@wskncode" target="_blank" rel="noopener noreferrer">Threads</a></li>
+    <li><a href="https://www.instagram.com/wskncode/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+    <li><a href="https://wskncode.github.io/magicaltouch/" target="_blank" rel="noopener">Magical Touch for Mac</a></li>
+  </ul>
+</div></footer>
+
+<script>
+(function(){
+  var DATA={
+    mac:{
+      name:"MacBook keyboard",
+      caps:{hold:{label:"4-Key Shortcut Lane",mods:["control","option","shift","command"],text:"⌃⌥⇧⌘",payoff:"Press Caps Lock + N for Quick Note—never clashes with Command + N in any app"},tap:{label:"Escape",key:"esc",text:"esc",payoff:"Quick tap sends Escape without reaching to the top-left corner"}},
+      rcmd:{hold:{label:"App & Launcher Lane",mods:["control","option","command"],text:"⌃⌥⌘",payoff:"Open Raycast, Spotlight actions, or apps with Right Command + any key"},tap:{label:"Return",key:"return",text:"⏎",payoff:"Quick tap sends Return normally"}},
+      ropt:{hold:{label:"1-Hand Window Tiling",mods:["control","globe"],text:"Fn+⌃",payoff:"Replaces awkward Fn + Control + Arrow stretches with one easy thumb hold"},tap:{label:"Space",key:"space",text:"␣",payoff:"Quick tap types Space cleanly"}},
+      globe:{hold:{label:"Shortcut Lane (Keep Caps Lock)",mods:["control","option","shift","command"],text:"⌃⌥⇧⌘",payoff:"Leave Caps Lock normal and turn Globe into your clash-free shortcut key"},tap:{label:"None (Hold only)",key:"",text:"—",payoff:"Acts purely as a hold shortcut key"}}
+    },
+    ext:{
+      name:"Desk keyboard",
+      caps:{hold:{label:"1-Hand Window Tiling",mods:["control","globe"],text:"Fn+⌃",payoff:"Tile macOS windows with one hand—even on keyboards missing an Fn key"},tap:{label:"Escape",key:"esc",text:"esc",payoff:"Quick tap sends Escape"}},
+      rcmd:{hold:{label:"Focus & Screenshots",mods:["control","option","shift"],text:"⌃⌥⇧",payoff:"Toggle Focus, take screenshots, or pause music without hunting function keys"},tap:{label:"Launcher Combo (Upcoming)",key:"space",text:"⌘+␣",payoff:"Upcoming tap shortcut: opens your launcher in one quick tap"}},
+      ropt:{hold:{label:"Window Manager Lane",mods:["control","option","command"],text:"⌃⌥⌘",payoff:"Simplifies multi-key shortcuts in Magnet, Rectangle, or AeroSpace"},tap:{label:"Return",key:"return",text:"⏎",payoff:"Quick tap sends Return"}},
+      globe:{hold:{label:"Default behavior",mods:[],text:"Default",payoff:"Separate per-board rule: left normal on your desk keyboard"},tap:{label:"Default behavior",key:"",text:"Default",payoff:"Works normally on this keyboard"}}
+    }
+  };
+  var kb="mac",trig="caps",t;
+  var rule=document.getElementById("rule"),out=document.getElementById("out"),board=document.getElementById("board");
+  var holdBtn=document.getElementById("hold"),tapBtn=document.getElementById("tap");
+  var trigNames={caps:"Caps Lock",rcmd:"Right Command",ropt:"Right Option",globe:"Fn / Globe"};
+
+  function clear(){
+    board.querySelectorAll(".on,.down").forEach(function(e){e.classList.remove("on","down")});
+  }
+  function highlightTrigger(){
+    board.querySelectorAll(".trig").forEach(function(e){e.classList.remove("trig")});
+    var el=board.querySelector('[data-k="'+trig+'"]');
+    if(el)el.classList.add("trig");
+  }
+  function render(){
+    var r=DATA[kb][trig];
+    var tn=trigNames[trig];
+    highlightTrigger();
+    holdBtn.textContent="Hold "+tn;
+    tapBtn.textContent="Tap "+tn;
+    rule.innerHTML='<h3><span>'+DATA[kb].name+'</span><span>'+tn+'</span></h3><p><span>Hold '+tn+'</span><b>'+r.hold.label+' ('+r.hold.text+')</b></p><p><span>Tap '+tn+'</span><b>'+r.tap.label+'</b></p>';
+    clear();
+    out.innerHTML='Click <strong>Hold '+tn+'</strong> or <strong>Tap '+tn+'</strong> to see what happens.';
+  }
+  document.querySelectorAll(".seg button").forEach(function(b){
+    b.addEventListener("click",function(){
+      kb=b.dataset.kb;
+      document.querySelectorAll(".seg button").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});
+      render();
+    });
+  });
+  document.querySelectorAll(".trig-btn").forEach(function(b){
+    b.addEventListener("click",function(){
+      trig=b.dataset.trig;
+      document.querySelectorAll(".trig-btn").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});
+      render();
+    });
+  });
+  holdBtn.addEventListener("click",function(){
+    clear();
+    var r=DATA[kb][trig].hold;
+    var el=board.querySelector('[data-k="'+trig+'"]');
+    if(el)el.classList.add("down");
+    r.mods.forEach(function(m){var k=board.querySelector('[data-k="'+m+'"]');if(k)k.classList.add("on")});
+    out.innerHTML='<span>'+DATA[kb].name+' · Hold '+trigNames[trig]+' →</span> <span class="chip">'+r.text+'</span> <strong>'+r.label+'</strong><span class="payoff-note">'+r.payoff+'</span>';
+    clearTimeout(t);t=setTimeout(clear,2800);
+  });
+  tapBtn.addEventListener("click",function(){
+    clear();
+    var r=DATA[kb][trig].tap;
+    var el=board.querySelector('[data-k="'+trig+'"]');
+    if(el)el.classList.add("down");
+    if(r.key){var k=board.querySelector('[data-k="'+r.key+'"]');if(k)k.classList.add("on")}
+    out.innerHTML='<span>'+DATA[kb].name+' · Tap '+trigNames[trig]+' →</span> <span class="chip">'+r.text+'</span> <strong>'+r.label+'</strong><span class="payoff-note">'+r.payoff+'</span>';
+    clearTimeout(t);t=setTimeout(clear,2800);
+  });
+  document.querySelectorAll(".fbtn").forEach(function(b){
+    b.addEventListener("click",function(){
+      var cat=b.dataset.cat;
+      document.querySelectorAll(".fbtn").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});
+      document.querySelectorAll("#recGrid .card").forEach(function(c){
+        c.classList.toggle("hide",cat!=="all"&&c.dataset.cat!==cat);
+      });
+    });
+  });
+  var sendBtn=document.getElementById("send-to-mac-btn"),sendLab=document.getElementById("send-to-mac-label");
+  if(sendBtn&&sendLab){
+    var shareUrl="https://wskncode.github.io/rulekeys/",defTxt=sendLab.textContent,st;
+    function flash(msg){sendLab.textContent=msg;clearTimeout(st);st=setTimeout(function(){sendLab.textContent=defTxt;},3000);}
+    sendBtn.addEventListener("click",function(){
+      if(navigator.share){
+        navigator.share({title:"RuleKeys for Mac",text:"Big Mac shortcuts from one easy key:",url:shareUrl}).catch(function(e){if(e&&e.name==="AbortError")return;window.location.href="mailto:?subject=RuleKeys%20for%20Mac&body="+encodeURIComponent(shareUrl);});
+      }else if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(shareUrl).then(function(){flash("Link copied — paste it on your Mac");}).catch(function(){window.location.href="mailto:?subject=RuleKeys%20for%20Mac&body="+encodeURIComponent(shareUrl);});
+      }else{
+        window.location.href="mailto:?subject=RuleKeys%20for%20Mac&body="+encodeURIComponent(shareUrl);
+      }
+    });
+  }
+  render();
+})();
+</script>
+</body>
+</html>
