@@ -8,28 +8,10 @@
       <stop offset="0%" stop-color="#FFFFFF"/>
       <stop offset="100%" stop-color="#EDF2FA"/>
     </linearGradient>
-    <linearGradient id="platter-dark" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#172033"/>
-      <stop offset="100%" stop-color="#090D18"/>
-    </linearGradient>
-    <linearGradient id="cap-dark" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#273147"/>
-      <stop offset="100%" stop-color="#161C2B"/>
-    </linearGradient>
-    <style>
-      .platter { fill: url(#platter-light); stroke: #BAC7DC; stroke-width: 3; }
-      .skirt { fill: #C8D4E8; }
-      .cap { fill: url(#cap-light); stroke: #FFFFFF; stroke-width: 2; }
-      @media (prefers-color-scheme: dark) {
-        .platter { fill: url(#platter-dark); stroke: #2D3952; stroke-width: 3; }
-        .skirt { fill: #2E3B56; }
-        .cap { fill: url(#cap-dark); stroke: #404E6B; stroke-width: 2; }
-      }
-    </style>
   </defs>
-  <rect class="platter" x="12" y="12" width="232" height="232" rx="54"/>
-  <rect class="skirt" x="48" y="48" width="160" height="160" rx="34"/>
-  <rect class="cap" x="56" y="52" width="144" height="140" rx="28"/>
+  <rect fill="url(#platter-light)" stroke="#BAC7DC" stroke-width="3" x="12" y="12" width="232" height="232" rx="54"/>
+  <rect fill="#C8D4E8" x="48" y="48" width="160" height="160" rx="34"/>
+  <rect fill="url(#cap-light)" stroke="#FFFFFF" stroke-width="2" x="56" y="52" width="144" height="140" rx="28"/>
   <circle cx="96" cy="100" r="11.5" fill="#0088FF"/>
   <rect x="148.5" y="88.5" width="23" height="23" rx="5.5" transform="rotate(45 160 100)" fill="#0088FF"/>
   <path d="M90 138 C108 162, 146 162, 163 139" fill="none" stroke="#0088FF" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>

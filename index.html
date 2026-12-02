@@ -93,18 +93,18 @@ h2{font-size:clamp(30px,4.5vw,48px);line-height:1.08;letter-spacing:-.03em;text-
 .rec .card{padding:24px;display:flex;flex-direction:column;gap:9px}
 .rec .card.hide{display:none}
 .rec .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.rec .pill{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:3px 9px;border-radius:999px;background:var(--accent-soft);color:var(--accent)}
+.rec .pill{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:3px 9px;border-radius:999px;background:var(--accent-soft);color:var(--accent);white-space:nowrap;flex-shrink:0}
 .rec .pill.pro{background:var(--green-soft);color:var(--green)}
 .rec h3{font-size:18px;margin-bottom:0}
 .rec .eq{font-size:13px;font-weight:600;color:var(--accent);background:var(--soft);padding:8px 11px;border-radius:10px;line-height:1.4}
 .rec .card p:last-child{font-size:15px}
-.rec .card.wide{grid-column:1 / -1;background:var(--dark);color:#fff;border-color:transparent;display:grid;grid-template-columns:1.2fr 1.8fr;gap:14px 28px;align-items:center}
+.rec .card.wide{grid-column:1 / -1;background:linear-gradient(135deg,#F5F9FF 0%,#EDF4FF 100%);color:var(--ink);border:1px solid rgba(0,113,227,.22);display:grid;grid-template-columns:1.2fr 1.8fr;gap:14px 28px;align-items:center}
 .rec .card.wide.hide{display:none}
 .rec .card.wide .top{grid-column:1 / -1}
-.rec .card.wide .pill{background:rgba(255,255,255,.16);color:#fff}
-.rec .card.wide h3{color:#fff;font-size:21px}
-.rec .card.wide .eq{background:rgba(255,255,255,.12);color:#8ec5ff}
-.rec .card.wide p{color:#d2d2d7}
+.rec .card.wide .pill{background:var(--green-soft);color:var(--green)}
+.rec .card.wide h3{color:var(--ink);font-size:21px}
+.rec .card.wide .eq{background:#fff;color:var(--accent);border:1px solid rgba(0,113,227,.16)}
+.rec .card.wide p{color:var(--muted)}
 /* before-after-impact */
 .bai{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .bai .card .lab{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px;color:var(--dim)}
@@ -125,9 +125,9 @@ tr:last-child td{border-bottom:0}
 .step:before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--ink);color:#fff;font-weight:700;margin-bottom:14px}
 .step h3{font-size:19px;margin-bottom:6px}.step p{color:var(--muted);font-size:15px}
 /* pricing */
-.offer-banner{max-width:880px;margin:0 auto 22px;background:var(--dark);color:#fff;border-radius:22px;padding:18px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.offer-banner{max-width:880px;margin:0 auto 22px;background:linear-gradient(135deg,#F5F9FF 0%,#EDF4FF 100%);color:var(--ink);border:1px solid rgba(0,113,227,.22);border-radius:22px;padding:18px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .offer-banner strong{font-size:16px;display:block;margin-bottom:2px}
-.offer-banner span{font-size:14px;color:#c7c7cc}
+.offer-banner>div span{font-size:14px;color:var(--muted)}
 .offer-badge{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:var(--accent);color:#fff;padding:6px 12px;border-radius:999px;white-space:nowrap}
 .tiers{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;max-width:880px;margin:0 auto}
 .price{background:var(--surface);border:1px solid var(--line);border-radius:28px;padding:34px 30px;display:flex;flex-direction:column}
@@ -146,8 +146,8 @@ summary{cursor:pointer;padding:20px 0;font-weight:600;font-size:17px;list-style:
 summary::-webkit-details-marker{display:none}summary:after{content:"+";color:var(--dim);font-size:22px;line-height:1}
 details[open] summary:after{content:"–"}
 details p{color:var(--muted);padding-bottom:20px}
-.final{background:var(--dark);color:#fff;text-align:center;border-radius:32px;padding:72px 24px}
-.final h2{color:#fff;max-width:17ch}.final p{color:#c7c7cc;margin:0 auto 28px;max-width:540px;font-size:18px}
+.final{background:linear-gradient(180deg,#F5F8FC 0%,#EDF3FB 100%);color:var(--ink);border:1px solid rgba(0,113,227,.16);text-align:center;border-radius:32px;padding:72px 24px}
+.final h2{color:var(--ink);max-width:17ch}.final p{color:var(--muted);margin:0 auto 28px;max-width:540px;font-size:18px}
 footer{padding:44px 0 60px;border-top:1px solid var(--line);font-size:13px;color:var(--dim)}
 .foot-inner{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;flex-wrap:wrap;text-align:left}
 .foot-links{list-style:none;display:flex;flex-wrap:wrap;gap:12px 20px}
@@ -162,7 +162,7 @@ footer{padding:44px 0 60px;border-top:1px solid var(--line);font-size:13px;color
 <nav aria-label="Primary"><div class="wrap">
   <a class="brand" href="#top"><img src="assets/icon.svg" alt="" class="logo-img">RuleKeys</a>
   <div class="links"><a href="#why">How it helps</a><a href="#recipes">Possibilities</a><a href="#compare">Compare</a><a href="#setup">Setup</a><a href="#pricing">Offer</a><a href="#faq">FAQ</a></div>
-  <a class="btn btn-p btn-sm" href="mailto:wskncode@gmail.com?subject=RuleKeys%20Founding%20Waitlist">Join waitlist</a>
+  <a class="btn btn-p btn-sm" href="https://wskncode.gumroad.com/l/rulekeys/RKLAUNCH?utm_source=landing&utm_medium=nav" target="_blank" rel="noopener">Get Pro — $3.99</a>
 </div></nav>
 
 <main id="main">
@@ -170,8 +170,8 @@ footer{padding:44px 0 60px;border-top:1px solid var(--line);font-size:13px;color
   <p class="kicker"><b>1 rule free forever</b><span>·</span><span>14-day Pro trial</span><span>·</span><span>$3.99 founding price ($9.99 reg.)</span><span>·</span><span>macOS 14+</span></p>
   <h1>Big Mac shortcuts from one easy key.</h1>
   <p class="lead">Replace awkward four-finger stretches with a single key you already rest your hand near—so your favorite shortcuts feel effortless and never collide with Safari, Mail, or any app. Your MacBook and desk keyboard each get their own rules.</p>
-  <div class="ctas"><a class="btn btn-p" href="mailto:wskncode@gmail.com?subject=RuleKeys%20Founding%20Waitlist%20(%243.99%20Launch)">Reserve $3.99 founding access</a><a class="btn btn-s" href="#recipes">See what one key unlocks</a></div>
-  <p class="fine">Waitlist open ahead of release. Zero card needed—and 1 custom rule stays free forever.</p>
+  <div class="ctas"><a class="btn btn-p" href="https://wskncode.gumroad.com/l/rulekeys/RKLAUNCH?utm_source=landing&utm_medium=hero" target="_blank" rel="noopener">Get Pro — $3.99</a><a class="btn btn-s" href="#recipes">See what one key unlocks</a></div>
+  <p class="fine">Pro is live on Gumroad ($3.99 founding offer with code RKLAUNCH). Public free DMG release follows hardware check.</p>
   <button type="button" class="send-mac" id="send-to-mac-btn"><span id="send-to-mac-label">Browsing on iPhone? Send link to your Mac</span></button>
 
   <div class="demo" aria-label="Interactive per-keyboard preview">
@@ -328,14 +328,14 @@ footer{padding:44px 0 60px;border-top:1px solid var(--line);font-size:13px;color
 </div></section>
 
 <section id="pricing"><div class="wrap">
-  <p class="eyebrow">Founding waitlist offer</p>
+  <p class="eyebrow">Founding launch offer</p>
   <h2>Start free forever. Unlock every keyboard for $3.99.</h2>
   <p class="sub">Keep 1 custom rule free forever—or try unlimited rules across every keyboard free for 14 days, then own it for life at the $3.99 founding price.</p>
 
   <div class="offer-banner">
     <div>
-      <strong>Waitlist Founding Offer — Save 60% for life ($3.99 vs. $9.99 regular)</strong>
-      <span>Waitlist members get the $3.99 launch code first, a full 14-day Pro trial before paying, and 14-day refund protection.</span>
+      <strong>Founding Launch Offer — Save 60% ($3.99 vs. $9.99 regular)</strong>
+      <span>Instant DMG download + Pro license key via Gumroad with code RKLAUNCH applied, backed by our 14-day refund policy.</span>
     </div>
     <span class="offer-badge">One-time · No subscription</span>
   </div>
@@ -352,13 +352,13 @@ footer{padding:44px 0 60px;border-top:1px solid var(--line);font-size:13px;color
         <li>Ready-made workflow ideas + Live Inspector</li>
         <li>Menu bar control &amp; open at login</li>
       </ul>
-      <a class="btn btn-s" href="mailto:wskncode@gmail.com?subject=RuleKeys%20Founding%20Waitlist%20(Free)">Join free waitlist</a>
-      <p class="fine">Zero subscription. Upgrade only if you want more rules or per-board targeting.</p>
+      <a class="btn btn-s" href="mailto:wskncode@gmail.com?subject=RuleKeys%20Free%20DMG%20Request">Request Free DMG</a>
+      <p class="fine">Zero subscription. Direct GitHub Release DMG link goes live once approved.</p>
     </div>
     <div class="price pro">
       <span class="tier-tag">Founding Launch Pro · 60% off</span>
       <p class="amt">$3.99 <span class="strike">$9.99</span></p>
-      <p class="term">Pay once, keep forever · starts with 14-day free trial</p>
+      <p class="term">Pay once, keep forever · includes DMG + license key</p>
       <div class="val-note">Turns awkward multi-key shortcuts into effortless one-finger habits—pay once, use every day.</div>
       <ul>
         <li>Unlimited rules across any keys on your Mac</li>
@@ -366,7 +366,7 @@ footer{padding:44px 0 60px;border-top:1px solid var(--line);font-size:13px;color
         <li>All workflow packs + every v1.x update included</li>
         <li>14-day full Pro trial upfront + 14-day refund guarantee</li>
       </ul>
-      <a class="btn btn-p" href="mailto:wskncode@gmail.com?subject=RuleKeys%20Founding%20Waitlist%20(%243.99%20Launch)">Reserve $3.99 founding price</a>
+      <a class="btn btn-p" href="https://wskncode.gumroad.com/l/rulekeys/RKLAUNCH?utm_source=landing&utm_medium=pricing" target="_blank" rel="noopener">Buy Pro ($3.99)</a>
       <p class="fine">14-day refund policy: email wskncode@gmail.com within 14 days for a refund review.</p>
     </div>
   </div>
@@ -394,14 +394,14 @@ footer{padding:44px 0 60px;border-top:1px solid var(--line);font-size:13px;color
 <section style="padding-top:0"><div class="wrap">
   <div class="final">
     <h2>Fewer finger stretches. Zero app clashes.</h2>
-    <p>Start with 1 rule free forever, or reserve the $3.99 founding price ($9.99 regular) with a 14-day Pro trial.</p>
-    <a class="btn btn-p" href="mailto:wskncode@gmail.com?subject=RuleKeys%20Founding%20Waitlist%20(%243.99%20Launch)">Reserve $3.99 founding access</a>
+    <p>Unlock unlimited rules across every keyboard at the $3.99 founding price ($9.99 regular) with instant Gumroad delivery.</p>
+    <a class="btn btn-p" href="https://wskncode.gumroad.com/l/rulekeys/RKLAUNCH?utm_source=landing&utm_medium=footer" target="_blank" rel="noopener">Get Pro — $3.99</a>
   </div>
 </div></section>
 </main>
 <aside class="mobile-sticky-bar" aria-label="Quick Actions">
-  <a class="btn btn-s" href="mailto:wskncode@gmail.com?subject=RuleKeys%20Founding%20Waitlist%20(Free)">Free Waitlist</a>
-  <a class="btn btn-p" href="mailto:wskncode@gmail.com?subject=RuleKeys%20Founding%20Waitlist%20(%243.99%20Launch)">Reserve $3.99</a>
+  <a class="btn btn-s" href="#pricing">Compare plans</a>
+  <a class="btn btn-p" href="https://wskncode.gumroad.com/l/rulekeys/RKLAUNCH?utm_source=landing&utm_medium=mobile" target="_blank" rel="noopener">Get Pro $3.99</a>
 </aside>
 <footer><div class="wrap foot-inner">
   <div>
