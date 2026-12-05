@@ -515,5 +515,23 @@ footer{padding:44px 0 60px;border-top:1px solid var(--line);font-size:13px;color
   render();
 })();
 </script>
+  <script>
+    /* Passes an incoming utm_source / utm_medium / utm_campaign on to the Gumroad links, so Gumroad can show x, threads, directories. Silent on any error. */
+    (function () {
+      try {
+        var q = new URLSearchParams(location.search), inc = {}, ok = /^[A-Za-z0-9_.~-]{1,64}$/;
+        ['utm_source', 'utm_medium', 'utm_campaign'].forEach(function (k) { var v = q.get(k); if (v && ok.test(v)) inc[k] = v; });
+        if (!inc.utm_source) return;
+        document.querySelectorAll('a[href*="gumroad.com/"]').forEach(function (a) {
+          var u = new URL(a.href, location.href);
+          if (!/(^|\.)gumroad\.com$/.test(u.hostname)) return;
+          var pos = [u.searchParams.get('utm_medium'), u.searchParams.get('utm_campaign')].filter(Boolean).join('_');
+          if (pos && !u.searchParams.has('utm_content')) u.searchParams.set('utm_content', pos);
+          Object.keys(inc).forEach(function (k) { u.searchParams.set(k, inc[k]); });
+          a.setAttribute('href', u.toString());
+        });
+      } catch (e) {}
+    })();
+  </script>
 </body>
 </html>
