@@ -6,12 +6,12 @@
         <description>Release updates for RuleKeys on macOS.</description>
         <language>en</language>
         <item>
-            <title>1.0.1</title>
-            <pubDate>Sat, 05 Dec 2026 13:41:11 +0700</pubDate>
-            <sparkle:version>2</sparkle:version>
-            <sparkle:shortVersionString>1.0.1</sparkle:shortVersionString>
+            <title>1.0.2</title>
+            <pubDate>Tue, 15 Dec 2026 21:58:56 +0700</pubDate>
+            <sparkle:version>3</sparkle:version>
+            <sparkle:shortVersionString>1.0.2</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <enclosure url="https://github.com/wskncode/rulekeys/releases/download/v1.0.1/RuleKeys-Installer.dmg" length="2896559" type="application/octet-stream" sparkle:edSignature="YfADAzd/4ct/toOjt32At8Ajv77z/aJelmma/W7Oe7PWLHA8b87e7Sq9veXYTYKVpATXkAt6i0CpRT15qbUGCA=="/>
+            <enclosure url="https://github.com/wskncode/rulekeys/releases/download/v1.0.2/RuleKeys-Installer.dmg" length="2900487" type="application/octet-stream" sparkle:edSignature="OAclaPPCzifbMwTQDhUDivSWJLf6wrSNYZWmMg2B5d2M3DLtRVxMQCYYLxWY7pOoO+51JB9TItfcZpYNZzQaCA=="/>
         </item>
     </channel>
 </rss>

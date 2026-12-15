@@ -7,16 +7,24 @@
   <meta name="description" content="Turn one spare key on your Mac into effortless shortcuts that never clash with your apps. Simplify 4-finger stretches, with separate rules for your MacBook and desk keyboard.">
   <meta name="theme-color" content="#0a0c10" media="(prefers-color-scheme: dark)">
   <meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://wskncode.github.io/rulekeys/">
+  <meta property="og:site_name" content="wskncode">
   <meta property="og:title" content="RuleKeys: Big Mac shortcuts from one easy key">
   <meta property="og:description" content="Replace awkward multi-key stretches with one comfortable key: no app shortcut clashes, and separate rules per keyboard. 1 rule free forever.">
   <meta property="og:image" content="https://wskncode.github.io/rulekeys/assets/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="RuleKeys for macOS: Big Mac shortcuts from one easy key">
   <meta property="og:url" content="https://wskncode.github.io/rulekeys/">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="RuleKeys: Big Mac shortcuts from one easy key">
+  <meta name="twitter:description" content="Replace awkward multi-key stretches with one comfortable key: no app shortcut clashes, and separate rules per keyboard. 1 rule free forever.">
   <meta name="twitter:image" content="https://wskncode.github.io/rulekeys/assets/og-image.png">
+  <meta name="twitter:image:alt" content="RuleKeys for macOS: Big Mac shortcuts from one easy key">
   <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+  <link rel="apple-touch-icon" href="assets/icon.svg">
 
   <script>
     (function () {
@@ -39,7 +47,7 @@
         "operatingSystem": "macOS 14 or later",
         "applicationCategory": "UtilitiesApplication",
         "url": "https://wskncode.github.io/rulekeys/",
-        "downloadUrl": "https://github.com/wskncode/rulekeys/releases/download/v1.0.1/RuleKeys-Installer.dmg",
+        "downloadUrl": "https://github.com/wskncode/rulekeys/releases/download/v1.0.2/RuleKeys-Installer.dmg",
         "image": "https://wskncode.github.io/rulekeys/assets/icon.svg",
         "screenshot": "https://wskncode.github.io/rulekeys/assets/rulekeys-dark.png",
         "description": "Turn one spare key on your Mac into effortless shortcuts that never clash with your apps, with separate rules for your MacBook and desk keyboard. 1 rule free forever.",
@@ -69,7 +77,7 @@
           {
             "@type": "Question",
             "name": "Which Macs are supported, and how do I open it on first launch?",
-            "acceptedAnswer": { "@type": "Answer", "text": "macOS 14 or later. The initial release is not Apple-notarized yet, so macOS may ask you to confirm first launch in System Settings > Privacy & Security > Open Anyway." }
+            "acceptedAnswer": { "@type": "Answer", "text": "macOS 14 or later. Because RuleKeys is distributed directly outside the Mac App Store, macOS may ask you to confirm first launch in System Settings > Privacy & Security > Open Anyway." }
           }
         ]
       }
@@ -300,6 +308,8 @@
     .hero-meta-links { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 6px 12px; font-size: 0.84rem; color: var(--ink-dim); margin-bottom: 14px; }
     .hero-meta-links a, .hero-meta-link-btn { color: var(--ink-muted); text-decoration: none; background: none; border: 0; padding: 4px 2px; font: inherit; cursor: pointer; transition: color 0.15s ease; }
     .hero-meta-links a:hover, .hero-meta-link-btn:hover { color: var(--accent); }
+    .mobile-only-meta { display: none; }
+    html.is-mobile-device .mobile-only-meta { display: inline-flex; }
 
     .hero-trust-line { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px 20px; font-size: 0.82rem; color: var(--ink-muted); margin-bottom: 22px; }
     .hero-trust-line span { display: inline-flex; align-items: center; gap: 6px; }
@@ -530,10 +540,16 @@
       .nav-links { display: none; }
       .nav-pro-text-desktop { display: none; }
       .nav-pro-text-mobile { display: inline; }
-      .hero h1 { font-size: clamp(1.85rem, 7vw, 2.5rem); max-width: 100%; }
-      .hero-eyebrow { font-size: 0.7rem; padding: 6px 12px; border-radius: 14px; }
-      .hero-actions { flex-direction: column; width: 100%; }
+      .hero { padding: 16px 0 28px; }
+      .hero h1 { font-size: clamp(1.8rem, 6.8vw, 2.4rem); max-width: 100%; margin-bottom: 12px; }
+      .hero p.lead { font-size: 0.96rem; margin-bottom: 16px; }
+      .hero-eyebrow { font-size: 0.7rem; padding: 5px 10px; border-radius: 14px; margin-bottom: 10px; }
+      .hero-actions { flex-direction: column; width: 100%; gap: 10px; margin-bottom: 12px; }
       .hero-actions .btn { width: 100%; }
+      .hero-meta-links { gap: 4px 10px; margin-bottom: 10px; font-size: 0.8rem; }
+      .hero-meta-links .meta-sep { display: none; }
+      .hero-trust-line { gap: 6px 14px; margin-bottom: 16px; font-size: 0.78rem; }
+      .mobile-only-meta { display: inline-flex; }
       .stage, .tiers, .rec, .rec .card.wide, .cards-3, .steps, .trust-grid { grid-template-columns: minmax(0, 1fr); }
       .sec::before, .sec::after { display: none; }
       .window-title, .mac-window-title { display: none; }
@@ -578,7 +594,7 @@
           <svg class="icon-moon" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
           <svg class="icon-sun" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 1v2m0 18v2M4.22 4.22l1.42 1.42m12.72 12.72l1.42 1.42M1 12h2m18 0h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
         </button>
-        <a class="btn btn-primary" href="https://wskncode.gumroad.com/l/rulekeys/YEAREND?utm_source=landing&amp;utm_medium=nav" target="_blank" rel="noopener">
+        <a class="btn btn-primary" href="https://wskncode.gumroad.com/l/rulekeys/YEAREND?wanted=true&amp;utm_source=landing&amp;utm_medium=nav" target="_blank" rel="noopener">
           <span class="nav-pro-text-desktop">Get Pro · $3.00</span>
           <span class="nav-pro-text-mobile">Pro · $3.00</span>
         </a>
@@ -593,18 +609,22 @@
       <div class="container hero-in">
         <div class="hero-eyebrow">
           <span class="hero-eyebrow-dot" aria-hidden="true"></span>
-          <span>v1.0.1 · macOS 14+ · 1 rule free forever</span>
+          <span>v1.0.2 · macOS 14+ · 1 rule free forever</span>
         </div>
         <h1>Big Mac shortcuts <span class="h-muted">from one easy key.</span></h1>
-        <p class="lead">Replace awkward four-finger stretches with a single key you already rest your hand near, so your favorite shortcuts feel effortless and never collide with Safari, Mail, or any app. Your MacBook and desk keyboard each get their own rules.</p>
+        <p class="lead">Turn one spare key into shortcuts that never clash with Safari, Mail, or any app. Give your MacBook and desk keyboard separate rules.</p>
         <div class="hero-actions">
-          <a class="btn btn-primary btn-lg" href="https://wskncode.gumroad.com/l/rulekeys/YEAREND?utm_source=landing&amp;utm_medium=hero" target="_blank" rel="noopener">Get Pro · $3.00 (YEAREND)</a>
-          <a class="btn btn-secondary btn-lg" href="https://github.com/wskncode/rulekeys/releases/download/v1.0.1/RuleKeys-Installer.dmg">Download Free DMG (v1.0.1)</a>
+          <a class="btn btn-primary btn-lg" href="https://github.com/wskncode/rulekeys/releases/download/v1.0.2/RuleKeys-Installer.dmg">Download Free DMG (v1.0.2)</a>
+          <a class="btn btn-secondary btn-lg" href="https://wskncode.gumroad.com/l/rulekeys/YEAREND?wanted=true&amp;utm_source=landing&amp;utm_medium=hero" target="_blank" rel="noopener">Get Pro · $3.00 (was $9.99 · YEAREND)</a>
         </div>
         <div class="hero-meta-links">
-          <a href="#recipes">See what one key unlocks</a>
-          <span>·</span>
-          <button type="button" class="hero-meta-link-btn" id="send-to-mac-btn"><span id="send-to-mac-label">Browsing on iPhone? Send link to your Mac</span></button>
+          <a href="#recipes">See example workflows</a>
+          <span class="meta-sep">·</span>
+          <span>YEAREND (70% off, $3.00 vs. $9.99 reg.) through Dec 31, 2026</span>
+          <span class="meta-sep mobile-only-meta">·</span>
+          <button type="button" class="hero-meta-link-btn mobile-only-meta" id="send-to-mac-btn"><span id="send-to-mac-label">Browsing on iPhone? Send link to your Mac</span></button>
+          <span class="meta-sep">·</span>
+          <a href="#faq-open">First open: allow once (steps below)</a>
         </div>
         <div class="hero-trust-line">
           <span><svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>1 custom rule free forever</span>
@@ -785,7 +805,7 @@
           <div class="card wide" data-cat="multi">
             <div class="top"><h3>Different Rules for MacBook &amp; Desk Keyboards</h3><span class="pill pro">Pro · Per-Keyboard</span></div>
             <p class="eq">This MacBook · External Keyboards · One Specific Board</p>
-            <p>Keep your MacBook simple on the couch, and automatically unlock your full window-snapping and app shortcuts the instant you type on your mechanical desk keyboard.</p>
+            <p>Keep your MacBook simple on the couch, and automatically switch on your full window-snapping and app shortcuts the instant you type on your mechanical desk keyboard.</p>
           </div>
         </div>
       </div>
@@ -825,7 +845,7 @@
             </div>
             <div class="tab-panel" id="tab-1" role="tabpanel" aria-labelledby="tab-btn-1">
               <div class="screenshot-frame">
-                <img src="assets/rulekeys-light.png" alt="RuleKeys Light Mode window showing native macOS SwiftUI sidebar and hold/tap rule rows" width="1024" height="752" loading="lazy" decoding="async">
+                <img src="assets/rulekeys-light.png" alt="RuleKeys Light Mode window showing native macOS SwiftUI sidebar and hold/tap rule rows" width="1024" height="752" decoding="async">
               </div>
               <p class="tab-caption">Clean native macOS Light appearance with instant toggles, ready-made workflows, and zero manual JSON or script editing.</p>
             </div>
@@ -899,7 +919,7 @@
           <div class="trust-cell">
             <span class="trust-num">05</span>
             <h3>Clear Open Anyway step</h3>
-            <p>Not Apple-notarized yet, so macOS asks once on first launch via System Settings → Privacy &amp; Security → Open Anyway.</p>
+            <p>Distributed directly outside the Mac App Store, so macOS asks once on first launch via System Settings → Privacy &amp; Security → Open Anyway.</p>
           </div>
           <div class="trust-cell">
             <span class="trust-num">06</span>
@@ -933,7 +953,7 @@
       <div class="container">
         <div class="section-header">
           <p class="section-kicker"><span class="k-num">08</span><span>Year-End Sale Offer</span></p>
-          <h2 class="section-title" id="pricing-heading">Start free forever. <span class="h-muted">Unlock every keyboard for $3.00.</span></h2>
+          <h2 class="section-title" id="pricing-heading">Start free forever. <span class="h-muted">Run every keyboard for $3.00.</span></h2>
           <p class="section-desc">Keep 1 custom rule free forever, or try unlimited rules across every keyboard free for 14 days, then own it for life for $3.00 through Dec 31, 2026.</p>
         </div>
 
@@ -957,7 +977,7 @@
               <li>Ready-made workflow ideas + Live Inspector</li>
               <li>Menu bar control &amp; open at login</li>
             </ul>
-            <a class="btn btn-secondary btn-lg" href="https://github.com/wskncode/rulekeys/releases/download/v1.0.1/RuleKeys-Installer.dmg">Download Free DMG (v1.0.1)</a>
+            <a class="btn btn-secondary btn-lg" href="https://github.com/wskncode/rulekeys/releases/download/v1.0.2/RuleKeys-Installer.dmg">Download Free DMG (v1.0.2)</a>
             <p class="fine">Zero subscription. macOS 14+ · first launch: System Settings → Privacy &amp; Security → Open Anyway.</p>
           </div>
           <div class="price pro">
@@ -971,7 +991,7 @@
               <li>All workflow packs + every v1.x update included</li>
               <li>14-day full Pro trial upfront + 14-day money-back guarantee</li>
             </ul>
-            <a class="btn btn-primary btn-lg" href="https://wskncode.gumroad.com/l/rulekeys/YEAREND?utm_source=landing&amp;utm_medium=pricing" target="_blank" rel="noopener">Buy Pro ($3.00)</a>
+            <a class="btn btn-primary btn-lg" href="https://wskncode.gumroad.com/l/rulekeys/YEAREND?wanted=true&amp;utm_source=landing&amp;utm_medium=pricing" target="_blank" rel="noopener">Buy Pro ($3.00)</a>
             <p class="fine">14-day money-back guarantee: email wskncode@gmail.com with your order ID.</p>
           </div>
         </div>
@@ -1000,15 +1020,15 @@
           <details><summary>What happens when the 14-day Pro trial ends?</summary><p>Your first custom rule stays free forever on all connected keyboards. If you decide not to upgrade, only extra rules and per-keyboard targeting pause until you activate a Pro license.</p></details>
           <details><summary>Do I pay again for updates?</summary><p>No. Your one-time Pro license includes future v1.x updates.</p></details>
           <details><summary>Does RuleKeys collect any data?</summary><p>RuleKeys includes optional, anonymous feature counts so we know what to improve, never your IP address, name, email, license key, or anything you type. You can turn it off anytime in Settings.</p></details>
-          <details><summary>Which Macs are supported, and how do I open it on first launch?</summary><p>macOS 14 or later. The initial release is not Apple-notarized yet, so macOS may ask you to confirm first launch in <strong>System Settings → Privacy &amp; Security → Open Anyway</strong> (<a href="https://support.apple.com/en-us/102445" target="_blank" rel="noopener">Apple guide</a>). This page will update as soon as that changes.</p></details>
+          <details id="faq-open"><summary>Which Macs are supported, and how do I open it on first launch?</summary><p>macOS 14 or later. Because RuleKeys is distributed directly outside the Mac App Store, macOS may ask you to confirm first launch in <strong>System Settings → Privacy &amp; Security → Open Anyway</strong> (<a href="https://support.apple.com/en-us/102445" target="_blank" rel="noopener">Apple guide</a>). This page will update as soon as that changes.</p></details>
         </div>
 
         <div class="cta-banner">
           <h2>Fewer finger stretches. Zero app clashes.</h2>
-          <p>Unlock unlimited rules across every keyboard for $3.00 with code YEAREND through Dec 31, 2026 ($9.99 regular) with instant Gumroad delivery.</p>
+          <p>Get unlimited rules across every keyboard for $3.00 with code YEAREND through Dec 31, 2026 ($9.99 regular) with instant Gumroad delivery.</p>
           <div class="hero-actions" style="margin-bottom: 0;">
-            <a class="btn btn-primary btn-lg" href="https://wskncode.gumroad.com/l/rulekeys/YEAREND?utm_source=landing&amp;utm_medium=footer" target="_blank" rel="noopener">Get Pro · $3.00</a>
-            <a class="btn btn-secondary btn-lg" href="https://github.com/wskncode/rulekeys/releases/download/v1.0.1/RuleKeys-Installer.dmg">Download Free DMG (v1.0.1)</a>
+            <a class="btn btn-primary btn-lg" href="https://github.com/wskncode/rulekeys/releases/download/v1.0.2/RuleKeys-Installer.dmg">Download Free DMG (v1.0.2)</a>
+            <a class="btn btn-secondary btn-lg" href="https://wskncode.gumroad.com/l/rulekeys/YEAREND?wanted=true&amp;utm_source=landing&amp;utm_medium=footer" target="_blank" rel="noopener">Get Pro · $3.00</a>
           </div>
         </div>
       </div>
@@ -1016,8 +1036,8 @@
   </main>
 
   <aside class="mobile-sticky-bar" aria-label="Quick Actions">
-    <a class="btn btn-secondary" href="#pricing">Compare plans</a>
-    <a class="btn btn-primary" href="https://wskncode.gumroad.com/l/rulekeys/YEAREND?utm_source=landing&amp;utm_medium=mobile" target="_blank" rel="noopener">Get Pro $3.00</a>
+    <a class="btn btn-primary" href="https://github.com/wskncode/rulekeys/releases/download/v1.0.2/RuleKeys-Installer.dmg">Download Free</a>
+    <a class="btn btn-secondary" href="https://wskncode.gumroad.com/l/rulekeys/YEAREND?wanted=true&amp;utm_source=landing&amp;utm_medium=mobile" target="_blank" rel="noopener">Get Pro · $3.00</a>
   </aside>
 
   <footer>
@@ -1180,7 +1200,7 @@
               window.location.href = "mailto:?subject=RuleKeys%20for%20Mac&body=" + encodeURIComponent(shareUrl);
             });
           } else if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(shareUrl).then(function () { flash("Link copied — paste it on your Mac"); }).catch(function () { window.location.href = "mailto:?subject=RuleKeys%20for%20Mac&body=" + encodeURIComponent(shareUrl); });
+            navigator.clipboard.writeText(shareUrl).then(function () { flash("Link copied. Paste it on your Mac"); }).catch(function () { window.location.href = "mailto:?subject=RuleKeys%20for%20Mac&body=" + encodeURIComponent(shareUrl); });
           } else {
             window.location.href = "mailto:?subject=RuleKeys%20for%20Mac&body=" + encodeURIComponent(shareUrl);
           }
@@ -1220,12 +1240,32 @@
       }
     })();
 
+    (function () {
+      if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) {
+        document.documentElement.classList.add('is-mobile-device');
+      }
+      function openFaqHash() {
+        if (location.hash === '#faq-open') {
+          var item = document.getElementById('faq-open');
+          if (item) item.open = true;
+        }
+      }
+      openFaqHash();
+      window.addEventListener('hashchange', openFaqHash);
+      document.querySelectorAll('a[href="#faq-open"]').forEach(function (link) {
+        link.addEventListener('click', function () {
+          var item = document.getElementById('faq-open');
+          if (item) item.open = true;
+        });
+      });
+    })();
+
     /* Passes an incoming utm_source / utm_medium / utm_campaign on to the Gumroad links, so Gumroad can show x, threads, directories. Silent on any error. */
     (function () {
       try {
         var q = new URLSearchParams(location.search), inc = {}, ok = /^[A-Za-z0-9_.~-]{1,64}$/;
         ['utm_source', 'utm_medium', 'utm_campaign'].forEach(function (k) { var v = q.get(k); if (v && ok.test(v)) inc[k] = v; });
-        if (!inc.utm_source) return;
+        if (!inc.utm_source && !inc.utm_medium && !inc.utm_campaign) return;
         document.querySelectorAll('a[href*="gumroad.com/"]').forEach(function (a) {
           var u = new URL(a.href, location.href);
           if (!/(^|\.)gumroad\.com$/.test(u.hostname)) return;
