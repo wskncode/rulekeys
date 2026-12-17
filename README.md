@@ -5,8 +5,8 @@ Big Mac shortcuts from one easy key, per keyboard, with zero setup files (`macOS
 ## Download & Year-End Pro Offer ($3.00, 70% Off)
 
 - **Official Website & Live Preview:** [wskncode.github.io/rulekeys](https://wskncode.github.io/rulekeys/?utm_source=github&utm_medium=readme&utm_campaign=yearend)
-- **Download Free DMG (v1.0.2):** [RuleKeys-Installer.dmg](https://github.com/wskncode/rulekeys/releases/download/v1.0.2/RuleKeys-Installer.dmg) (`2,900,487` bytes)
-  - SHA-256: `6a92ecffebbac6720284e9d372398b91d3a1db954e9b2ac53b410aa728a2e1ce`
+- **Download Free DMG (v1.0.3, Build 4):** [RuleKeys-Installer.dmg](https://github.com/wskncode/rulekeys/releases/download/v1.0.3/RuleKeys-Installer.dmg) (`2,908,963` bytes)
+  - SHA-256: `369c946bb25fa87b4e62ac2040dfd98f9040abe1289701ca1c6e0585cc446a36`
 - **Year-End Pro Upgrade ($3.00 with code `YEAREND`):** [Get Pro for $3.00 on Gumroad](https://wskncode.gumroad.com/l/rulekeys/YEAREND?wanted=true&utm_source=github&utm_medium=readme&utm_campaign=yearend) (70% off `$9.99` regular price through **Dec 31, 2026 PST**, one-time purchase, 14-day money-back guarantee)
 
 ## Free Forever vs. Pro (14-Day Full Trial)
@@ -28,7 +28,16 @@ Because RuleKeys is distributed directly outside the Mac App Store, macOS asks y
 2. When macOS shows the security prompt, click **Done** (or **Cancel**).
 3. Open **System Settings > Privacy & Security**, scroll to **Security**, and click **Open Anyway** ([Apple Support guide](https://support.apple.com/en-us/102445)).
 4. Enter your Mac password and click **Open**.
-5. Grant **Accessibility** permission when prompted so key rules work across apps.
+5. Grant **Accessibility** permission when prompted so key rules work across apps. If key rules still do not respond after an update, toggle **RuleKeys** **OFF** and back **ON** in **System Settings > Privacy & Security > Accessibility**, then quit and reopen the app.
+
+## Gumroad License Activation (Pro)
+
+1. Copy your license key from your **Gumroad receipt email** or **Gumroad Library**.
+2. Open **RuleKeys** from the menu bar, then open **Settings > License** (or **Activate Pro**).
+3. Paste your license key and click **Activate**.
+4. Lost key or activation error? Reply to your Gumroad receipt or email `wskncode@gmail.com` with your Gumroad purchase email and macOS version.
+
+Full onboarding &amp; troubleshooting FAQ: [wskncode.github.io/rulekeys/support](https://wskncode.github.io/rulekeys/support/)
 
 ## Verify Your Download
 

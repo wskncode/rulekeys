@@ -43,11 +43,11 @@
       {
         "@type": "SoftwareApplication",
         "name": "RuleKeys",
-        "softwareVersion": "1.0.1",
+        "softwareVersion": "1.0.3",
         "operatingSystem": "macOS 14 or later",
         "applicationCategory": "UtilitiesApplication",
         "url": "https://wskncode.github.io/rulekeys/",
-        "downloadUrl": "https://github.com/wskncode/rulekeys/releases/download/v1.0.2/RuleKeys-Installer.dmg",
+        "downloadUrl": "https://github.com/wskncode/rulekeys/releases/download/v1.0.3/RuleKeys-Installer.dmg",
         "image": "https://wskncode.github.io/rulekeys/assets/icon.svg",
         "screenshot": "https://wskncode.github.io/rulekeys/assets/rulekeys-dark.png",
         "description": "Turn one spare key on your Mac into effortless shortcuts that never clash with your apps, with separate rules for your MacBook and desk keyboard. 1 rule free forever.",
@@ -568,6 +568,26 @@
       }
       .mobile-sticky-bar .btn { flex: 1; padding: 10px 12px; font-size: 0.88rem; }
     }
+    .dl-helper {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 120;
+      width: min(390px, calc(100vw - 24px));
+      background: var(--bg-surface);
+      border: 1px solid var(--line-card);
+      border-radius: 14px;
+      padding: 14px 16px;
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.36);
+    }
+    .dl-helper[hidden] { display: none; }
+    .dl-helper-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 6px; }
+    .dl-helper-title { font-size: 0.92rem; font-weight: 700; color: var(--ink); }
+    .dl-helper-close { background: none; border: 0; color: var(--ink-muted); font-size: 1.15rem; line-height: 1; cursor: pointer; padding: 2px 6px; }
+    .dl-helper-copy { font-size: 0.82rem; color: var(--ink-muted); line-height: 1.45; margin: 0 0 10px; }
+    .dl-helper-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .dl-helper-actions .btn { padding: 7px 11px; font-size: 0.8rem; }
+    @media (max-width: 820px) { .dl-helper { right: 12px; left: 12px; bottom: 72px; width: auto; } }
     @media (prefers-reduced-motion: reduce) {
       * { transition: none !important; scroll-behavior: auto !important; }
     }
@@ -609,12 +629,12 @@
       <div class="container hero-in">
         <div class="hero-eyebrow">
           <span class="hero-eyebrow-dot" aria-hidden="true"></span>
-          <span>v1.0.2 · macOS 14+ · 1 rule free forever</span>
+          <span>v1.0.3 · macOS 14+ · 1 rule free forever</span>
         </div>
         <h1>Big Mac shortcuts <span class="h-muted">from one easy key.</span></h1>
         <p class="lead">Turn one spare key into shortcuts that never clash with Safari, Mail, or any app. Give your MacBook and desk keyboard separate rules.</p>
         <div class="hero-actions">
-          <a class="btn btn-primary btn-lg" href="https://github.com/wskncode/rulekeys/releases/download/v1.0.2/RuleKeys-Installer.dmg">Download Free DMG (v1.0.2)</a>
+          <a class="btn btn-primary btn-lg" href="https://github.com/wskncode/rulekeys/releases/download/v1.0.3/RuleKeys-Installer.dmg">Download Free DMG (v1.0.3)</a>
           <a class="btn btn-secondary btn-lg" href="https://wskncode.gumroad.com/l/rulekeys/YEAREND?wanted=true&amp;utm_source=landing&amp;utm_medium=hero" target="_blank" rel="noopener">Get Pro · $3.00 (was $9.99 · YEAREND)</a>
         </div>
         <div class="hero-meta-links">
@@ -977,7 +997,7 @@
               <li>Ready-made workflow ideas + Live Inspector</li>
               <li>Menu bar control &amp; open at login</li>
             </ul>
-            <a class="btn btn-secondary btn-lg" href="https://github.com/wskncode/rulekeys/releases/download/v1.0.2/RuleKeys-Installer.dmg">Download Free DMG (v1.0.2)</a>
+            <a class="btn btn-secondary btn-lg" href="https://github.com/wskncode/rulekeys/releases/download/v1.0.3/RuleKeys-Installer.dmg">Download Free DMG (v1.0.3)</a>
             <p class="fine">Zero subscription. macOS 14+ · first launch: System Settings → Privacy &amp; Security → Open Anyway.</p>
           </div>
           <div class="price pro">
@@ -1020,14 +1040,16 @@
           <details><summary>What happens when the 14-day Pro trial ends?</summary><p>Your first custom rule stays free forever on all connected keyboards. If you decide not to upgrade, only extra rules and per-keyboard targeting pause until you activate a Pro license.</p></details>
           <details><summary>Do I pay again for updates?</summary><p>No. Your one-time Pro license includes future v1.x updates.</p></details>
           <details><summary>Does RuleKeys collect any data?</summary><p>RuleKeys includes optional, anonymous feature counts so we know what to improve, never your IP address, name, email, license key, or anything you type. You can turn it off anytime in Settings.</p></details>
-          <details id="faq-open"><summary>Which Macs are supported, and how do I open it on first launch?</summary><p>macOS 14 or later. Because RuleKeys is distributed directly outside the Mac App Store, macOS may ask you to confirm first launch in <strong>System Settings → Privacy &amp; Security → Open Anyway</strong> (<a href="https://support.apple.com/en-us/102445" target="_blank" rel="noopener">Apple guide</a>). This page will update as soon as that changes.</p></details>
+          <details id="faq-open"><summary>Which Macs are supported, and how do I open it on first launch?</summary><p>macOS 14 or later. Drag <strong>RuleKeys.app</strong> to <strong>Applications</strong> and double-click it once (click <strong>Done</strong> or <strong>Cancel</strong> if prompted), then open <strong>System Settings &gt; Privacy &amp; Security</strong>, scroll to <strong>Security</strong>, and click <strong>Open Anyway</strong> (<a href="https://support.apple.com/en-us/102445" target="_blank" rel="noopener">Apple guide</a>). Next, enable <strong>RuleKeys</strong> under <strong>System Settings &gt; Privacy &amp; Security &gt; Accessibility</strong> (if key rules do not respond after an update, toggle it OFF and back ON, then reopen RuleKeys). <a href="support/">See the full Onboarding &amp; Setup FAQ</a>.</p></details>
+          <details><summary>How do I activate my Pro license?</summary><p>Copy your license key from your <strong>Gumroad receipt email</strong> or <strong>Gumroad Library</strong>, open <strong>RuleKeys</strong> from the menu bar, open <strong>Settings &gt; License</strong> (or <strong>Activate Pro</strong>), paste your key, and click <strong>Activate</strong>. Lost key or activation error? Reply to your Gumroad receipt or email <a href="mailto:wskncode@gmail.com">wskncode@gmail.com</a> with your purchase email and macOS version.</p></details>
+          <details><summary>What if it does not work on my Mac?</summary><p>Every Pro purchase includes a <strong>14-day money-back guarantee</strong> after your 14-day free trial. Email <a href="mailto:wskncode@gmail.com">wskncode@gmail.com</a> within 14 days of purchase for a full refund.</p></details>
         </div>
 
         <div class="cta-banner">
           <h2>Fewer finger stretches. Zero app clashes.</h2>
           <p>Get unlimited rules across every keyboard for $3.00 with code YEAREND through Dec 31, 2026 ($9.99 regular) with instant Gumroad delivery.</p>
           <div class="hero-actions" style="margin-bottom: 0;">
-            <a class="btn btn-primary btn-lg" href="https://github.com/wskncode/rulekeys/releases/download/v1.0.2/RuleKeys-Installer.dmg">Download Free DMG (v1.0.2)</a>
+            <a class="btn btn-primary btn-lg" href="https://github.com/wskncode/rulekeys/releases/download/v1.0.3/RuleKeys-Installer.dmg">Download Free DMG (v1.0.3)</a>
             <a class="btn btn-secondary btn-lg" href="https://wskncode.gumroad.com/l/rulekeys/YEAREND?wanted=true&amp;utm_source=landing&amp;utm_medium=footer" target="_blank" rel="noopener">Get Pro · $3.00</a>
           </div>
         </div>
@@ -1036,7 +1058,7 @@
   </main>
 
   <aside class="mobile-sticky-bar" aria-label="Quick Actions">
-    <a class="btn btn-primary" href="https://github.com/wskncode/rulekeys/releases/download/v1.0.2/RuleKeys-Installer.dmg">Download Free</a>
+    <a class="btn btn-primary" href="https://github.com/wskncode/rulekeys/releases/download/v1.0.3/RuleKeys-Installer.dmg">Download Free</a>
     <a class="btn btn-secondary" href="https://wskncode.gumroad.com/l/rulekeys/YEAREND?wanted=true&amp;utm_source=landing&amp;utm_medium=mobile" target="_blank" rel="noopener">Get Pro · $3.00</a>
   </aside>
 
@@ -1057,6 +1079,7 @@
         </div>
       </div>
       <ul class="foot-links">
+        <li><a href="support/">Setup &amp; Onboarding FAQ</a></li>
         <li><a href="https://wskncode.github.io/magicaltouch/apps/?utm_source=rulekeys&amp;utm_medium=footer&amp;utm_campaign=hub">All wskncode Apps</a></li>
         <li><a href="https://wskncode.github.io/magicaltouch/?utm_source=rulekeys&amp;utm_medium=footer&amp;utm_campaign=magicaltouch" target="_blank" rel="noopener">Magical Touch</a></li>
         <li><a href="https://wskncode.github.io/keyremap/?utm_source=rulekeys&amp;utm_medium=footer&amp;utm_campaign=keyremap" target="_blank" rel="noopener">KeyReMap</a></li>
@@ -1276,6 +1299,47 @@
         });
       } catch (e) {}
     })();
+
+    /* Post-download Gatekeeper Open Anyway + $3.00 YEAREND helper */
+    (function () {
+      var toast = document.getElementById('dl-helper');
+      if (!toast) return;
+      var closeBtn = document.getElementById('dl-helper-close');
+      var buyBtn = document.getElementById('dl-helper-buy');
+      var stepsBtn = document.getElementById('dl-helper-steps');
+      function syncBuyHref() {
+        var src = document.querySelector('a[href*="gumroad.com/l/rulekeys/YEAREND"]');
+        if (!src || !buyBtn) return;
+        try {
+          var u = new URL(src.href, location.href);
+          u.searchParams.set('utm_medium', 'post_download');
+          buyBtn.setAttribute('href', u.toString());
+        } catch (e) {}
+      }
+      document.querySelectorAll('a[href$=".dmg"]').forEach(function (a) {
+        a.addEventListener('click', function () {
+          syncBuyHref();
+          toast.hidden = false;
+        });
+      });
+      if (closeBtn) closeBtn.addEventListener('click', function () { toast.hidden = true; });
+      if (stepsBtn) stepsBtn.addEventListener('click', function () {
+        var item = document.getElementById('faq-open');
+        if (item) item.open = true;
+        toast.hidden = true;
+      });
+    })();
   </script>
+  <aside id="dl-helper" class="dl-helper" role="status" aria-live="polite" hidden>
+    <div class="dl-helper-head">
+      <div class="dl-helper-title">Downloading RuleKeys (v1.0.3)</div>
+      <button type="button" id="dl-helper-close" class="dl-helper-close" aria-label="Close download steps">&times;</button>
+    </div>
+    <p class="dl-helper-copy">First open takes 10 seconds: drag to Applications, open once, then click <strong>System Settings &gt; Privacy &amp; Security &gt; Open Anyway</strong>.</p>
+    <div class="dl-helper-actions">
+      <a id="dl-helper-buy" class="btn btn-primary" href="https://wskncode.gumroad.com/l/rulekeys/YEAREND?wanted=true&amp;utm_source=landing&amp;utm_medium=post_download&amp;utm_campaign=yearend" target="_blank" rel="noopener">Lock in $3.00 (YEAREND)</a>
+      <a id="dl-helper-steps" class="btn btn-secondary" href="#faq-open">See install steps</a>
+    </div>
+  </aside>
 </body>
 </html>
