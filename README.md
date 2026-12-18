@@ -5,7 +5,7 @@ Big Mac shortcuts from one easy key, per keyboard, with zero setup files (`macOS
 ## Download & Year-End Pro Offer ($3.00, 70% Off)
 
 - **Official Website & Live Preview:** [wskncode.github.io/rulekeys](https://wskncode.github.io/rulekeys/?utm_source=github&utm_medium=readme&utm_campaign=yearend)
-- **Download Free DMG (v1.0.3, Build 4):** [RuleKeys-Installer.dmg](https://github.com/wskncode/rulekeys/releases/download/v1.0.3/RuleKeys-Installer.dmg) (`2,908,963` bytes)
+- **Download Free DMG (v1.0.4, Build 5):** [RuleKeys-Installer.dmg](https://github.com/wskncode/rulekeys/releases/download/v1.0.4/RuleKeys-Installer.dmg) (`2,889,304` bytes)
   - SHA-256: `369c946bb25fa87b4e62ac2040dfd98f9040abe1289701ca1c6e0585cc446a36`
 - **Year-End Pro Upgrade ($3.00 with code `YEAREND`):** [Get Pro for $3.00 on Gumroad](https://wskncode.gumroad.com/l/rulekeys/YEAREND?wanted=true&utm_source=github&utm_medium=readme&utm_campaign=yearend) (70% off `$9.99` regular price through **Dec 31, 2026 PST**, one-time purchase, 14-day money-back guarantee)
 
