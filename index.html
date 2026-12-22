@@ -305,9 +305,107 @@
     .hero p.lead { font-size: clamp(1rem, 1.5vw, 1.14rem); color: var(--ink-muted); max-width: 60ch; margin: 0 auto 24px; line-height: 1.58; text-wrap: balance; }
     .hero-actions { display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
 
-    .hero-meta-links { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 6px 12px; font-size: 0.84rem; color: var(--ink-dim); margin-bottom: 14px; }
+    .hero-meta-links { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 6px 12px; font-size: 0.84rem; color: var(--ink-dim); margin-bottom: 12px; max-width: 72ch; }
     .hero-meta-links a, .hero-meta-link-btn { color: var(--ink-muted); text-decoration: none; background: none; border: 0; padding: 4px 2px; font: inherit; cursor: pointer; transition: color 0.15s ease; }
     .hero-meta-links a:hover, .hero-meta-link-btn:hover { color: var(--accent); }
+    .hero-meta-links strong { color: var(--ink); font-weight: 600; }
+
+    /* Compact Studio Trust Bar + Plain-English First Launch & Privacy Callout */
+    .studio-trust-bar {
+      width: 100%;
+      max-width: 920px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 6px 14px;
+      padding: 8px 14px;
+      margin-bottom: 12px;
+      border-radius: 12px;
+      border: 1px solid var(--line-card);
+      background: rgba(19, 23, 32, 0.64);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+    }
+    html[data-theme="light"] .studio-trust-bar { background: rgba(255, 255, 255, 0.84); }
+    .studio-trust-badge {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      border-radius: 999px;
+      padding: 2px 8px;
+      white-space: nowrap;
+    }
+    .studio-trust-bar a { color: var(--ink); text-decoration: none; font-weight: 600; transition: color 0.15s ease; }
+    .studio-trust-bar a:hover { color: var(--accent); text-decoration: underline; }
+    .studio-trust-sep { color: var(--ink-dim); }
+
+    .first-launch-box {
+      width: 100%;
+      max-width: 920px;
+      margin-bottom: 22px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 1px solid var(--line-strong);
+      background: rgba(19, 23, 32, 0.74);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      text-align: left;
+      box-shadow: var(--shadow-card);
+    }
+    html[data-theme="light"] .first-launch-box { background: rgba(255, 255, 255, 0.9); }
+    .first-launch-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px 12px;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--line-soft);
+    }
+    .first-launch-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .first-launch-links { display: flex; flex-wrap: wrap; gap: 6px 12px; font-size: 0.78rem; }
+    .first-launch-links a { color: var(--ink-muted); text-decoration: none; font-weight: 600; }
+    .first-launch-links a:hover { color: var(--accent); text-decoration: underline; }
+    .first-launch-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 18px; }
+    .first-launch-item h2, .first-launch-item h3 { font-size: 0.86rem; font-weight: 650; color: var(--ink); margin-bottom: 3px; }
+    .first-launch-item p { font-size: 0.8rem; color: var(--ink-muted); line-height: 1.48; }
+    .first-launch-item strong { color: var(--ink); font-weight: 600; }
+    .first-launch-item a { color: var(--accent); text-decoration: none; font-weight: 600; }
+    .first-launch-item a:hover { text-decoration: underline; }
+
+    .more-recipes { margin-top: 16px; }
+    .more-recipes summary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      list-style: none;
+      padding: 9px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--line-strong);
+      background: var(--card);
+      color: var(--ink);
+      font-size: 0.86rem;
+      font-weight: 600;
+      transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+    }
+    .more-recipes summary::-webkit-details-marker { display: none; }
+    .more-recipes summary:hover { border-color: var(--accent); color: var(--accent); }
+    .more-recipes .rec { margin-top: 14px; }
     .mobile-only-meta { display: none; }
     html.is-mobile-device .mobile-only-meta { display: inline-flex; }
 
@@ -550,7 +648,9 @@
       .hero-meta-links .meta-sep { display: none; }
       .hero-trust-line { gap: 6px 14px; margin-bottom: 16px; font-size: 0.78rem; }
       .mobile-only-meta { display: inline-flex; }
-      .stage, .tiers, .rec, .rec .card.wide, .cards-3, .steps, .trust-grid { grid-template-columns: minmax(0, 1fr); }
+      .stage, .tiers, .rec, .rec .card.wide, .cards-3, .steps, .trust-grid, .first-launch-grid { grid-template-columns: minmax(0, 1fr); }
+      .studio-trust-bar { justify-content: flex-start; text-align: left; font-size: 0.76rem; padding: 10px 12px; }
+      .first-launch-box { padding: 12px 14px; margin-bottom: 16px; }
       .sec::before, .sec::after { display: none; }
       .window-title, .mac-window-title { display: none; }
       .video-sound-pill { bottom: 10px; right: 10px; padding: 8px 12px; font-size: 0.8rem; }
@@ -635,22 +735,54 @@
         <p class="lead">Turn one spare key into shortcuts that never clash with Safari, Mail, or any app. Give your MacBook and desk keyboard separate rules.</p>
         <div class="hero-actions">
           <a class="btn btn-primary btn-lg" href="https://github.com/wskncode/rulekeys/releases/download/v1.0.4/RuleKeys-Installer.dmg">Download Free DMG (v1.0.4)</a>
-          <a class="btn btn-secondary btn-lg" href="https://wskncode.gumroad.com/l/rulekeys/YEAREND?wanted=true&amp;utm_source=landing&amp;utm_medium=hero" target="_blank" rel="noopener">Get Pro · $3.00 (was $9.99 · YEAREND)</a>
+          <a class="btn btn-secondary btn-lg" href="https://wskncode.gumroad.com/l/rulekeys/YEAREND?wanted=true&amp;utm_source=landing&amp;utm_medium=hero" target="_blank" rel="noopener">Buy Pro · $3.00 one-time</a>
         </div>
         <div class="hero-meta-links">
-          <a href="#recipes">See example workflows</a>
+          <span><strong>Free forever for 1 rule</strong> · 14-day full Pro trial, no card · Pro is <strong>$3.00 one-time</strong> (code YEAREND through Dec 31, 2026; $9.99 reg.) with 14-day refund</span>
           <span class="meta-sep">·</span>
-          <span>YEAREND (70% off, $3.00 vs. $9.99 reg.) through Dec 31, 2026</span>
+          <a href="#recipes">See example workflows</a>
           <span class="meta-sep mobile-only-meta">·</span>
           <button type="button" class="hero-meta-link-btn mobile-only-meta" id="send-to-mac-btn"><span id="send-to-mac-label">Browsing on iPhone? Send link to your Mac</span></button>
-          <span class="meta-sep">·</span>
-          <a href="#faq-open">First open: allow once (steps below)</a>
         </div>
         <div class="hero-trust-line">
           <span><svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>1 custom rule free forever</span>
           <span><svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>14-day Pro trial, no card</span>
           <span><svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>14-day money-back guarantee</span>
         </div>
+
+        <div class="studio-trust-bar" aria-label="Maker and release verification">
+          <span class="studio-trust-badge">wskncode</span>
+          <span>Independent macOS utility studio (Magical Touch, RuleKeys, KeyReMap).</span>
+          <span class="studio-trust-sep" aria-hidden="true">·</span>
+          <a href="https://github.com/wskncode/rulekeys/releases" target="_blank" rel="noopener">GitHub Releases (v1.0.4)</a>
+          <span class="studio-trust-sep" aria-hidden="true">·</span>
+          <a href="https://wskncode.github.io/magicaltouch/apps/?utm_source=rulekeys&amp;utm_medium=hero&amp;utm_campaign=hub">All Mac apps</a>
+          <span class="studio-trust-sep" aria-hidden="true">·</span>
+          <a href="mailto:wskncode@gmail.com">Direct support</a>
+        </div>
+
+        <aside class="first-launch-box" aria-label="First Launch and Privacy summary">
+          <div class="first-launch-head">
+            <span class="first-launch-kicker">First Launch &amp; Privacy</span>
+            <div class="first-launch-links">
+              <a href="#faq-open">3-step install guide</a>
+              <span aria-hidden="true">·</span>
+              <a href="support/">Setup FAQ</a>
+              <span aria-hidden="true">·</span>
+              <a href="https://support.apple.com/en-us/102445" target="_blank" rel="noopener">Apple Support 102445</a>
+            </div>
+          </div>
+          <div class="first-launch-grid">
+            <div class="first-launch-item">
+              <h3>Why macOS asks for Open Anyway</h3>
+              <p>RuleKeys is a direct independent download outside the Mac App Store. First launch takes 2 clicks: open once, then go to <strong>System Settings &gt; Privacy &amp; Security &gt; Open Anyway</strong>.</p>
+            </div>
+            <div class="first-launch-item">
+              <h3>Accessibility &amp; Privacy</h3>
+              <p>macOS requires Accessibility only to detect your chosen trigger key. RuleKeys never logs, stores, or uploads keystrokes, and macOS pauses remapping inside password fields. Optional anonymous usage counts (no keystrokes, text, email, or keys) can be turned off anytime in <strong>Settings &gt; Privacy</strong>.</p>
+            </div>
+          </div>
+        </aside>
 
         <div class="hero-stage-window" aria-label="Interactive per-keyboard preview">
           <div class="window-topbar">
@@ -736,40 +868,19 @@
       </div>
     </section>
 
-    <!-- 02 Why RuleKeys Works + Before/After/Impact -->
+    <!-- 02 Why RuleKeys Works -->
     <section class="sec" id="why" aria-labelledby="why-heading">
       <div class="container">
         <div class="section-header">
           <p class="section-kicker"><span class="k-num">02</span><span>Why RuleKeys Works</span></p>
           <h2 class="section-title" id="why-heading">A private shortcut lane <span class="h-muted">that never breaks your apps.</span></h2>
-          <p class="section-desc">Normal shortcuts use Command + a letter, so every app fights over ⌘N, ⌘S, and ⌘F. RuleKeys turns one spare key into a clean lane all its own.</p>
+          <p class="section-desc">Normal shortcuts use Command + a letter, so apps fight over ⌘N, ⌘S, and ⌘F. RuleKeys turns any spare key into a clean lane, with separate rules for your MacBook and desk keyboard.</p>
         </div>
 
-        <div class="cards-3" style="margin-bottom: 24px;">
-          <div class="card"><div class="big">4 keys → 1</div><h3>Simplify hard shortcuts</h3><p>Mac features like window tiling ask you to hold three or four keys at once. Hold one key in RuleKeys instead, then tap an arrow or letter.</p></div>
-          <div class="card"><div class="big">0 clashes</div><h3>Never collide with apps</h3><p>Combine all your modifier keys behind one easy press, creating dozens of fresh shortcuts that Safari, Notes, Mail, or VS Code never touch.</p></div>
-          <div class="card"><div class="big">Tap + Hold</div><h3>Two uses on one key</h3><p>Hold the key for shortcuts, or tap it once to send Escape, Return, or Space. You gain a superpower without losing a key.</p></div>
-        </div>
-
-        <div class="cards-3 bai">
-          <div class="card">
-            <p class="lab">Before</p>
-            <h3>Awkward stretches &amp; broken shortcuts</h3>
-            <p>Your favorite Mac shortcuts take three or four fingers at once, so you stop using them and reach for the mouse instead. Pick an easier shortcut, and it collides with something your app already uses.</p>
-            <p class="example">Example: Holding Fn + Control + Arrow just to move one window, or giving up when your desk keyboard doesn't even have an Fn key.</p>
-          </div>
-          <div class="card after">
-            <p class="lab">After</p>
-            <h3>One comfortable key does the stretch</h3>
-            <p>RuleKeys presses the multi-key combination for you whenever you hold Caps Lock, Right Command, Right Option, or any key you pick. A quick tap still works like a normal key.</p>
-            <p class="example">Example: Hold Right Option + Arrow to snap a window. Hold Caps Lock + N to open Quick Note, while Command + N stays untouched.</p>
-          </div>
-          <div class="card imp">
-            <p class="lab">Impact</p>
-            <h3>Faster flow on every keyboard</h3>
-            <p>You move windows, open apps, and trigger daily actions without thinking about your fingers, and your MacBook and desk keyboard automatically feel right when you switch between them.</p>
-            <p class="example">Example: Smooth shortcuts on your desk keyboard at work, comfortable defaults on your MacBook on the couch, with zero manual switching.</p>
-          </div>
+        <div class="cards-3">
+          <div class="card"><div class="big">4 keys → 1</div><h3>End awkward stretches</h3><p>Hold Right Option + Arrow to tile windows instead of stretching across Fn + Control + Arrow, even on desk keyboards with no Fn key.</p></div>
+          <div class="card"><div class="big">0 clashes</div><h3>Never collide with apps</h3><p>Bundle modifiers behind one press so Caps Lock + N opens Quick Note while Safari, Notes, Mail, and VS Code keep Command + N intact.</p></div>
+          <div class="card"><div class="big">Tap + Hold</div><h3>Two uses per keyboard</h3><p>Hold for shortcuts or quick-tap for Escape, Return, or Space. Pro automatically switches rules when you move between MacBook and desk boards.</p></div>
         </div>
       </div>
     </section>
@@ -778,7 +889,7 @@
     <section class="sec sec-tint" id="recipes" aria-labelledby="recipes-heading">
       <div class="container">
         <div class="section-header">
-          <p class="section-kicker"><span class="k-num">03</span><span>Unlimited Possibilities</span></p>
+          <p class="section-kicker"><span class="k-num">03</span><span>Workflow Examples</span></p>
           <h2 class="section-title" id="recipes-heading">One key. <span class="h-muted">Endless ways to move faster on Mac.</span></h2>
           <p class="section-desc">Pick any key on your keyboard, never limited to Caps Lock, and turn it into a shortcut for whatever you do most.</p>
         </div>
@@ -795,39 +906,45 @@
           <div class="card" data-cat="tiling">
             <div class="top"><h3>Snap Windows With One Hand</h3><span class="pill">macOS Sequoia+</span></div>
             <p class="eq">Hold Right Option → acts as Fn + Control</p>
-            <p>Instead of stretching across the keyboard, hold one thumb key + F (Fill), C (Center), or Arrows to tile windows, even on desk keyboards with no Fn key.</p>
-          </div>
-          <div class="card" data-cat="launchers">
-            <div class="top"><h3>Dedicated App &amp; Launcher Key</h3><span class="pill">Launchers</span></div>
-            <p class="eq">Hold Right Command → unique 3-key layer · Tap → Return</p>
-            <p>Give Raycast or your favorite launcher its own clean shortcuts (Right Command + Space, Arrows, or Letters) without clashing with normal Command shortcuts.</p>
+            <p>Hold one thumb key + F (Fill), C (Center), or Arrows to tile windows, even on desk keyboards with no Fn key.</p>
           </div>
           <div class="card" data-cat="launchers">
             <div class="top"><h3>Run Apple Shortcuts Anywhere</h3><span class="pill">Shortcuts</span></div>
             <p class="eq">Hold Caps Lock → unique 4-key layer · Tap → Escape</p>
-            <p>Bind any Apple Shortcut (Quick Note, Meeting Prep, Translate) to Caps Lock + a letter. Zero app conflicts because no app uses all four modifiers at once.</p>
+            <p>Bind Quick Note, Meeting Prep, or Translate to Caps Lock + a letter with zero app conflicts.</p>
           </div>
           <div class="card" data-cat="coding">
             <div class="top"><h3>Instant Escape for Writing &amp; Code</h3><span class="pill">Editors</span></div>
             <p class="eq">Tap Caps Lock → Escape · Hold → Control or Shortcut Layer</p>
-            <p>Keep your hands on the home row in editors, terminals, or popups: no more reaching up to the top-left corner for Escape.</p>
+            <p>Keep your hands on the home row in editors, terminals, or popups instead of reaching to the top-left corner.</p>
           </div>
-          <div class="card" data-cat="tiling">
-            <div class="top"><h3>Simplify Window-Manager Hotkeys</h3><span class="pill">Displays</span></div>
-            <p class="eq">Hold Fn/Globe or Right Option → 3-key shortcut layer</p>
-            <p>Already use Magnet, Rectangle, or AeroSpace? Turn their multi-key window and screen shortcuts into an easy one-key + arrow motion.</p>
-          </div>
-          <div class="card" data-cat="coding">
-            <div class="top"><h3>One-Thumb Focus, Music &amp; Screenshots</h3><span class="pill">Daily flow</span></div>
-            <p class="eq">Hold Right Command → shortcut layer + D, S, or P</p>
-            <p>Toggle Do Not Disturb, take a screenshot with CleanShot or macOS, or pause music without hunting along the top row.</p>
-          </div>
-          <div class="card wide" data-cat="multi">
+          <div class="card" data-cat="multi">
             <div class="top"><h3>Different Rules for MacBook &amp; Desk Keyboards</h3><span class="pill pro">Pro · Per-Keyboard</span></div>
             <p class="eq">This MacBook · External Keyboards · One Specific Board</p>
-            <p>Keep your MacBook simple on the couch, and automatically switch on your full window-snapping and app shortcuts the instant you type on your mechanical desk keyboard.</p>
+            <p>Keep your MacBook simple on the couch and activate your full shortcut setup automatically on your desk keyboard.</p>
           </div>
         </div>
+
+        <details class="more-recipes" id="moreRecipes">
+          <summary>Show 3 more workflow examples</summary>
+          <div class="rec" id="recGridMore">
+            <div class="card" data-cat="launchers">
+              <div class="top"><h3>Dedicated App &amp; Launcher Key</h3><span class="pill">Launchers</span></div>
+              <p class="eq">Hold Right Command → unique 3-key layer · Tap → Return</p>
+              <p>Give Raycast or your favorite launcher clean shortcuts (Right Command + Space, Arrows, or Letters) without clashing with Command.</p>
+            </div>
+            <div class="card" data-cat="tiling">
+              <div class="top"><h3>Simplify Window-Manager Hotkeys</h3><span class="pill">Displays</span></div>
+              <p class="eq">Hold Fn/Globe or Right Option → 3-key shortcut layer</p>
+              <p>Turn multi-key window and screen shortcuts in Magnet, Rectangle, or AeroSpace into one key + arrow.</p>
+            </div>
+            <div class="card" data-cat="coding">
+              <div class="top"><h3>One-Thumb Focus, Music &amp; Screenshots</h3><span class="pill">Daily flow</span></div>
+              <p class="eq">Hold Right Command → shortcut layer + D, S, or P</p>
+              <p>Toggle Do Not Disturb, take screenshots with CleanShot or macOS, or pause music without hunting along the top row.</p>
+            </div>
+          </div>
+        </details>
       </div>
     </section>
 
@@ -895,15 +1012,15 @@
               </tr>
             </thead>
             <tbody>
-              <tr><td>Pick any key (not limited to Caps Lock)</td><td class="n">—</td><td class="n">—</td><td class="y">✓</td><td class="us y">✓</td></tr>
-              <tr><td>Tap for one key, hold for a multi-key shortcut</td><td class="n">—</td><td class="y">✓</td><td class="y">✓</td><td class="us y">✓</td></tr>
-              <tr><td>Different shortcut rules per keyboard in a visual app</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="us y">✓ (Pro)</td></tr>
-              <tr><td>No setup files to code or extra drivers to manage</td><td class="y">✓</td><td class="y">✓</td><td class="n">—</td><td class="us y">✓</td></tr>
-              <tr><td>Live view showing which keyboard and key fired</td><td class="n">—</td><td class="n">—</td><td class="y">✓</td><td class="us y">✓</td></tr>
+              <tr><td>Pick any key (not limited to Caps Lock)</td><td class="n">-</td><td class="n">-</td><td class="y">✓</td><td class="us y">✓</td></tr>
+              <tr><td>Tap for one key, hold for a multi-key shortcut</td><td class="n">-</td><td class="y">✓</td><td class="y">✓</td><td class="us y">✓</td></tr>
+              <tr><td>Different shortcut rules per keyboard in a visual app</td><td class="n">-</td><td class="n">-</td><td class="n">-</td><td class="us y">✓ (Pro)</td></tr>
+              <tr><td>No setup files to code or extra drivers to manage</td><td class="y">✓</td><td class="y">✓</td><td class="n">-</td><td class="us y">✓</td></tr>
+              <tr><td>Live view showing which keyboard and key fired</td><td class="n">-</td><td class="n">-</td><td class="y">✓</td><td class="us y">✓</td></tr>
             </tbody>
           </table>
         </div>
-        <p class="foot-note">Based on each category's public pages, read 1 December 2026. “—” means not listed there. Advanced tools support per-device rules via manual setup files.</p>
+        <p class="foot-note">Based on each category's public pages, read 1 December 2026. “-” means not listed there. Advanced tools support per-device rules via manual setup files.</p>
       </div>
     </section>
 
@@ -964,7 +1081,7 @@
           <div class="step"><h3>2. Pick any key &amp; shortcut</h3><p>Choose a ready-made workflow, or press any key to make it hold a combination of modifiers and tap a normal key.</p></div>
           <div class="step"><h3>3. Test it live</h3><p>Press your key in the Live Inspector to see it work immediately. Close the window; RuleKeys runs quietly from your menu bar.</p></div>
         </div>
-        <p class="foot-note">RuleKeys uses Accessibility access in System Settings to read and remap keys. Optional anonymous usage stats can be turned off in Settings.</p>
+        <p class="foot-note">RuleKeys uses Accessibility access in System Settings only to detect your chosen trigger key and send shortcuts. Optional anonymous usage counts (zero keystrokes or personal data) can be turned off anytime in Settings &gt; Privacy.</p>
       </div>
     </section>
 
@@ -1039,7 +1156,7 @@
           <details><summary>Why does it ask for Accessibility access, and does it work in password fields?</summary><p>macOS requires Accessibility permission in System Settings → Privacy &amp; Security → Accessibility so an app can read and remap keys. For your privacy, macOS pauses remapping inside password fields and before you sign in to your Mac.</p></details>
           <details><summary>What happens when the 14-day Pro trial ends?</summary><p>Your first custom rule stays free forever on all connected keyboards. If you decide not to upgrade, only extra rules and per-keyboard targeting pause until you activate a Pro license.</p></details>
           <details><summary>Do I pay again for updates?</summary><p>No. Your one-time Pro license includes future v1.x updates.</p></details>
-          <details><summary>Does RuleKeys collect any data?</summary><p>RuleKeys includes optional, anonymous feature counts so we know what to improve, never your IP address, name, email, license key, or anything you type. You can turn it off anytime in Settings.</p></details>
+          <details><summary>Does RuleKeys collect any data?</summary><p>RuleKeys includes optional anonymous usage counts (rule activity category, app and macOS version, language) so we know what to improve, never your IP address, name, email, license key, or anything you type. You can switch it off anytime in <strong>Settings &gt; Privacy</strong>.</p></details>
           <details id="faq-open"><summary>Which Macs are supported, and how do I open it on first launch?</summary><p>macOS 14 or later. Drag <strong>RuleKeys.app</strong> to <strong>Applications</strong> and double-click it once (click <strong>Done</strong> or <strong>Cancel</strong> if prompted), then open <strong>System Settings &gt; Privacy &amp; Security</strong>, scroll to <strong>Security</strong>, and click <strong>Open Anyway</strong> (<a href="https://support.apple.com/en-us/102445" target="_blank" rel="noopener">Apple guide</a>). Next, enable <strong>RuleKeys</strong> under <strong>System Settings &gt; Privacy &amp; Security &gt; Accessibility</strong> (if key rules do not respond after an update, toggle it OFF and back ON, then reopen RuleKeys). <a href="support/">See the full Onboarding &amp; Setup FAQ</a>.</p></details>
           <details><summary>How do I activate my Pro license?</summary><p>Copy your license key from your <strong>Gumroad receipt email</strong> or <strong>Gumroad Library</strong>, open <strong>RuleKeys</strong> from the menu bar, open <strong>Settings &gt; License</strong> (or <strong>Activate Pro</strong>), paste your key, and click <strong>Activate</strong>. Lost key or activation error? Reply to your Gumroad receipt or email <a href="mailto:wskncode@gmail.com">wskncode@gmail.com</a> with your purchase email and macOS version.</p></details>
           <details><summary>What if it does not work on my Mac?</summary><p>Every Pro purchase includes a <strong>14-day money-back guarantee</strong> after your 14-day free trial. Email <a href="mailto:wskncode@gmail.com">wskncode@gmail.com</a> within 14 days of purchase for a full refund.</p></details>
@@ -1152,7 +1269,7 @@
           caps: { hold: { label: "4-Key Shortcut Lane", mods: ["control", "option", "shift", "command"], text: "⌃⌥⇧⌘", payoff: "Press Caps Lock + N for Quick Note: never clashes with Command + N in any app" }, tap: { label: "Escape", key: "esc", text: "esc", payoff: "Quick tap sends Escape without reaching to the top-left corner" } },
           rcmd: { hold: { label: "App & Launcher Lane", mods: ["control", "option", "command"], text: "⌃⌥⌘", payoff: "Open Raycast, Spotlight actions, or apps with Right Command + any key" }, tap: { label: "Return", key: "return", text: "⏎", payoff: "Quick tap sends Return normally" } },
           ropt: { hold: { label: "1-Hand Window Tiling", mods: ["control", "globe"], text: "Fn+⌃", payoff: "Replaces awkward Fn + Control + Arrow stretches with one easy thumb hold" }, tap: { label: "Space", key: "space", text: "␣", payoff: "Quick tap types Space cleanly" } },
-          globe: { hold: { label: "Shortcut Lane (Keep Caps Lock)", mods: ["control", "option", "shift", "command"], text: "⌃⌥⇧⌘", payoff: "Leave Caps Lock normal and turn Globe into your clash-free shortcut key" }, tap: { label: "None (Hold only)", key: "", text: "—", payoff: "Acts purely as a hold shortcut key" } }
+          globe: { hold: { label: "Shortcut Lane (Keep Caps Lock)", mods: ["control", "option", "shift", "command"], text: "⌃⌥⇧⌘", payoff: "Leave Caps Lock normal and turn Globe into your clash-free shortcut key" }, tap: { label: "None (Hold only)", key: "", text: "-", payoff: "Acts purely as a hold shortcut key" } }
         },
         ext: {
           name: "Desk keyboard",
@@ -1219,7 +1336,9 @@
         b.addEventListener("click", function () {
           var cat = b.dataset.cat;
           document.querySelectorAll(".fbtn").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
-          document.querySelectorAll("#recGrid .card").forEach(function (c) {
+          var more = document.getElementById("moreRecipes");
+          if (more && cat !== "all") more.open = true;
+          document.querySelectorAll("#recGrid .card, #recGridMore .card").forEach(function (c) {
             c.classList.toggle("hide", cat !== "all" && c.dataset.cat !== cat);
           });
         });
