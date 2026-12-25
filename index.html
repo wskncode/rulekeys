@@ -847,7 +847,7 @@
 
         <div class="cards-3">
           <div class="card"><div class="big">4 keys → 1</div><h3>End awkward stretches</h3><p>Hold Right Option + Arrow to tile windows instead of stretching across Fn + Control + Arrow, even on desk keyboards with no Fn key.</p></div>
-          <div class="card"><div class="big">0 clashes</div><h3>Never collide with apps</h3><p>Bundle modifiers behind one press so Caps Lock + N opens Quick Note while Safari, Notes, Mail, and VS Code keep Command + N intact.</p></div>
+          <div class="card"><div class="big">0 clashes</div><h3>Never collide with apps</h3><p>Bundle modifiers behind one spare key you pick, then bind your own shortcut to it, so Command + N in Safari, Notes, Mail, and VS Code stays intact.</p></div>
           <div class="card"><div class="big">Tap + Hold</div><h3>Two uses per keyboard</h3><p>Hold for shortcuts or quick-tap for Escape, Return, or Space. Pro automatically switches rules when you move between MacBook and desk boards.</p></div>
         </div>
       </div>
@@ -1269,7 +1269,7 @@
       var DATA = {
         mac: {
           name: "MacBook keyboard",
-          caps: { hold: { label: "4-Key Shortcut Lane", mods: ["control", "option", "shift", "command"], text: "⌃⌥⇧⌘", payoff: "Press Caps Lock + N for Quick Note: never clashes with Command + N in any app" }, tap: { label: "Escape", key: "esc", text: "esc", payoff: "Quick tap sends Escape without reaching to the top-left corner" } },
+          caps: { hold: { label: "4-Key Shortcut Lane", mods: ["control", "option", "shift", "command"], text: "⌃⌥⇧⌘", payoff: "Hold your key and press a letter you bound: no clash with Command + N." }, tap: { label: "Escape", key: "esc", text: "esc", payoff: "Quick tap sends Escape without reaching to the top-left corner" } },
           rcmd: { hold: { label: "App & Launcher Lane", mods: ["control", "option", "command"], text: "⌃⌥⌘", payoff: "Open Raycast, Spotlight actions, or apps with Right Command + any key" }, tap: { label: "Return", key: "return", text: "⏎", payoff: "Quick tap sends Return normally" } },
           ropt: { hold: { label: "1-Hand Window Tiling", mods: ["control", "globe"], text: "Fn+⌃", payoff: "Replaces awkward Fn + Control + Arrow stretches with one easy thumb hold" }, tap: { label: "Space", key: "space", text: "␣", payoff: "Quick tap types Space cleanly" } },
           globe: { hold: { label: "Shortcut Lane (Keep Caps Lock)", mods: ["control", "option", "shift", "command"], text: "⌃⌥⇧⌘", payoff: "Leave Caps Lock normal and turn Globe into your clash-free shortcut key" }, tap: { label: "None (Hold only)", key: "", text: "-", payoff: "Acts purely as a hold shortcut key" } }
